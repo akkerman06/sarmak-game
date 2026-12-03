@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { DictionaryEntry } from '@/shared/api'
 import { findMatch, type SearchLanguage } from '../model/search'
 import { FavoriteButton } from './FavoriteButton'
@@ -22,6 +22,8 @@ interface WordListProps {
 
 /** Дальше этого номера строки появляются без дополнительной задержки. */
 const MAX_STAGGER = 12
+/** Темы длиннее этого набираются мельче, чтобы не задевать звезду. */
+const LONG_CATEGORY = 6
 
 /** Список слов (панель 741×672 в точке 170,307), строки по 68 px. */
 export function WordList({
@@ -38,6 +40,16 @@ export function WordList({
 }: WordListProps) {
   const selectedIndex = entries.findIndex((entry) => entry.id === selectedId)
 
+  // Смена вкладки или языка поиска перезапускает каскад строк. При первом
+  // появлении экрана каскад ждёт, пока выедет панель, дальше стартует сразу.
+  const listKey = `${favoritesOnly}-${language}`
+  const [shownKey, setShownKey] = useState(listKey)
+  const [restarts, setRestarts] = useState(0)
+  if (listKey !== shownKey) {
+    setShownKey(listKey)
+    setRestarts((count) => count + 1)
+  }
+
   return (
     <section className={styles.panel} aria-label={favoritesOnly ? 'Избранные слова' : 'Все слова'}>
       <div className={styles.scroll}>
@@ -51,8 +63,11 @@ export function WordList({
               : 'Отметьте слово звездой, и оно появится здесь.'}
           </p>
         ) : (
-          // Ключ перезапускает каскад строк при смене вкладки или языка поиска.
-          <ul key={`${favoritesOnly}-${language}`} className={styles.list}>
+          <ul
+            key={listKey}
+            className={styles.list}
+            style={{ '--cascade-delay': restarts === 0 ? '380ms' : '0ms' } as CSSProperties}
+          >
             <li
               className={styles.cursor}
               data-visible={selectedIndex >= 0 || undefined}
@@ -91,7 +106,12 @@ export function WordList({
                         query={language === 'ru' ? query : ''}
                       />
                     </span>
-                    <span className={styles.category}>{entry.category}</span>
+                    <span
+                      className={styles.category}
+                      data-long={entry.category.length > LONG_CATEGORY || undefined}
+                    >
+                      {entry.category}
+                    </span>
                   </button>
                   <SoundButton subject={entry.word} className={styles.sound} />
                   <FavoriteButton

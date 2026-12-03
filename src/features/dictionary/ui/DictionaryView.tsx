@@ -7,6 +7,9 @@ import { SearchBar } from './SearchBar'
 import { WordCard } from './WordCard'
 import { WordList } from './WordList'
 
+/** Сколько слов той же темы помещается на карточке. */
+const MAX_RELATED = 7
+
 interface DictionaryViewProps {
   entries: readonly DictionaryEntry[]
   onToggleFavorite: (entry: DictionaryEntry) => void
@@ -33,6 +36,16 @@ export function DictionaryView({ entries, onToggleFavorite }: DictionaryViewProp
 
   // Пока игрок не выбрал слово сам, карточка показывает первое слово списка.
   const selected = entries.find((entry) => entry.id === selectedId) ?? visible[0] ?? null
+
+  const related = useMemo(
+    () =>
+      selected
+        ? entries
+            .filter((entry) => entry.category === selected.category && entry.id !== selected.id)
+            .slice(0, MAX_RELATED)
+        : [],
+    [entries, selected],
+  )
 
   const stopLeaving = (entryId: string) =>
     setLeavingIds((current) => {
@@ -80,10 +93,12 @@ export function DictionaryView({ entries, onToggleFavorite }: DictionaryViewProp
       />
       <WordCard
         entry={selected}
+        related={related}
         isFavorite={Boolean(selected?.isFavorite) && !leavingIds.has(selected?.id ?? '')}
         translationHidden={translationHidden}
         onTranslationHiddenChange={setTranslationHidden}
         onToggleFavorite={toggleFavorite}
+        onSelect={(entry) => setSelectedId(entry.id)}
       />
     </>
   )

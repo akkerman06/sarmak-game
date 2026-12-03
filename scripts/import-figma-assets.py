@@ -136,7 +136,18 @@ for layer_name, kind in ICONS.items():
 # в точке 14,210 кадра).
 copy('dictionary', 'Фон', 'screens/dictionary/background.webp', quality=84, opaque=True)
 PANEL = 'Компонент · Панель со списком слов'
-copy('dictionary', PANEL, 'screens/dictionary/button-sound@2x.png', crop=(796, 212, 888, 304))
+
+# Круглая кнопка озвучки. В макете она лежит на тёмной плашке, поэтому вырезаем
+# диск по маске с мягким краем, тень кнопке даёт CSS.
+sound = Image.open(find('dictionary', PANEL)).convert('RGBA').crop((796, 212, 888, 304))
+SOUND_RADIUS = 37.5
+for y in range(sound.height):
+    for x in range(sound.width):
+        distance = ((x - 45.5) ** 2 + (y - 45.5) ** 2) ** 0.5
+        cover = max(0.0, min(1.0, SOUND_RADIUS + 0.5 - distance))
+        r, g, b, _ = sound.getpixel((x, y))
+        sound.putpixel((x, y), (r, g, b, round(255 * cover)))
+save(sound, 'screens/dictionary/button-sound@2x.png')
 
 # Лист карточки слова: вырезаем его и закрашиваем содержимое цветом бумаги
 # (он ровный, #F5EAD2), рамка и резные углы остаются.

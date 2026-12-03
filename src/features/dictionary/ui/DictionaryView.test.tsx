@@ -84,6 +84,16 @@ describe('экран словаря', () => {
     expect(within(card()).getByText(/Примеры к этому слову появятся/)).toBeInTheDocument()
   })
 
+  it('переходит к слову той же темы прямо с карточки', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await user.click(screen.getByRole('button', { name: 'Открыть слово Тух' }))
+
+    await user.click(within(card()).getByRole('button', { name: 'Перейти к слову Шура' }))
+
+    expect(within(card()).getByRole('heading', { name: 'Шура' })).toBeInTheDocument()
+  })
+
   it('убирает слово из избранного и возвращает его звездой', async () => {
     const user = userEvent.setup()
     render(<Harness />)

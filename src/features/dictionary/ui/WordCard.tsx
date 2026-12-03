@@ -8,10 +8,13 @@ import styles from './WordCard.module.css'
 
 interface WordCardProps {
   entry: DictionaryEntry | null
+  /** Другие слова той же темы, по ним можно перейти прямо с карточки. */
+  related: readonly DictionaryEntry[]
   isFavorite: boolean
   translationHidden: boolean
   onTranslationHiddenChange: (hidden: boolean) => void
   onToggleFavorite: (entry: DictionaryEntry) => void
+  onSelect: (entry: DictionaryEntry) => void
 }
 
 const PART_OF_SPEECH: Record<PartOfSpeech, string> = {
@@ -25,10 +28,12 @@ const PART_OF_SPEECH: Record<PartOfSpeech, string> = {
 /** Карточка слова на бумажном листе (492×682 в точке 918,301). */
 export function WordCard({
   entry,
+  related,
   isFavorite,
   translationHidden,
   onTranslationHiddenChange,
   onToggleFavorite,
+  onSelect,
 }: WordCardProps) {
   // Счётчик смен слова: каждая смена перелистывает страницу и заново
   // проявляет содержимое. Первое появление карточки обходится без перелистывания.
@@ -100,6 +105,31 @@ export function WordCard({
                 Примеры к этому слову появятся вместе с материалами словаря.
               </p>
             )}
+            {/* Лист с двумя примерами занят целиком, тема помещается на остальных. */}
+            {entry.examples.length < 2 && related.length > 0 ? (
+              <section
+                className={styles.related}
+                data-below-example={entry.examples.length > 0 || undefined}
+                style={line(6)}
+              >
+                <h3 className={styles.relatedHeading}>Ещё из темы «{entry.category}»</h3>
+                <ul className={styles.relatedList}>
+                  {related.map((other, index) => (
+                    <li key={other.id} style={{ '--chip': index } as CSSProperties}>
+                      <button
+                        type="button"
+                        className={styles.relatedWord}
+                        lang="inh"
+                        aria-label={`Перейти к слову ${other.word}`}
+                        onClick={() => onSelect(other)}
+                      >
+                        {other.word}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
         ) : (
           <p className={styles.placeholder}>
