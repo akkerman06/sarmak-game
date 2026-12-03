@@ -1,0 +1,21 @@
+/* Шкала собрана на CSS: резные торцы из макета ещё не выгружены. */
+.bar {
+  position: absolute;
+  top: 266px;
+  left: 135px;
+  width: 1175px;
+  height: 25px;
+  overflow: hidden;
+  border-block: 1px solid rgb(217 181 106 / 70%);
+  border-radius: 13px;
+  background: var(--color-surface-pill);
+}
+
+.fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--gradient-gold-bright);
+  box-shadow: 0 0 12px rgb(246 221 143 / 60%);
+  transition: width 500ms var(--easing);
+}

@@ -1,26 +1,29 @@
 import type { ReactNode } from 'react'
 import { PlayerHud, usePlayer } from '@/entities/player'
+import backImage from '@/shared/assets/ui/hud/button-back.png'
+import { IconButton, ScreenTitle } from '@/shared/ui'
 import styles from './GameLayout.module.css'
 
 interface GameLayoutProps {
   title?: string
+  /** Фоновая иллюстрация экрана на весь кадр. */
+  background?: string
   onBack?: () => void
   children: ReactNode
 }
 
-/** Общий каркас игровых экранов: шапка игрока, заголовок, кнопка «Назад». */
-export function GameLayout({ title, onBack, children }: GameLayoutProps) {
+/** Общий каркас игровых экранов: фон, шапка игрока, заголовок, «назад». */
+export function GameLayout({ title, background, onBack, children }: GameLayoutProps) {
   const player = usePlayer()
 
   return (
     <main className={styles.layout}>
+      {background ? <img className={styles.background} src={background} alt="" /> : null}
       {player.data ? <PlayerHud player={player.data} /> : null}
       {onBack ? (
-        <button type="button" className={styles.back} aria-label="Назад" onClick={onBack}>
-          ‹
-        </button>
+        <IconButton image={backImage} label="Назад" x={28} y={165} onClick={onBack} />
       ) : null}
-      {title ? <h1 className={styles.title}>{title}</h1> : null}
+      {title ? <ScreenTitle>{title}</ScreenTitle> : null}
       {children}
     </main>
   )

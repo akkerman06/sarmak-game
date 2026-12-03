@@ -1,4 +1,6 @@
 import { memo } from 'react'
+import cardClosed from '@/shared/assets/games/matching-pairs/card-closed.png'
+import cardOpen from '@/shared/assets/games/matching-pairs/card-open.png'
 import type { Card, CardView } from '../model/engine'
 import styles from './CardTile.module.css'
 
@@ -11,6 +13,14 @@ interface CardTileProps {
   onFlip: (cardId: string) => void
 }
 
+/** Длинные слова набираются мельче, чтобы помещаться в грань кристалла. */
+function wordSize(text: string): 'l' | 'm' | 's' {
+  const longestWord = Math.max(...text.split(/\s+/).map((word) => word.length))
+  if (longestWord > 10) return 's'
+  if (longestWord > 7) return 'm'
+  return 'l'
+}
+
 export const CardTile = memo(function CardTile({
   card,
   view,
@@ -21,22 +31,27 @@ export const CardTile = memo(function CardTile({
   const faceUp = view !== 'hidden'
 
   return (
-    <button
-      type="button"
-      className={styles.tile}
-      data-view={view}
-      disabled={disabled || view === 'matched'}
-      aria-hidden={view === 'matched' || undefined}
-      aria-label={faceUp ? undefined : `Закрытая карточка ${position}`}
-      aria-pressed={view === 'revealed'}
-      onClick={() => onFlip(card.id)}
-    >
-      <span className={styles.inner}>
-        <span className={styles.back} aria-hidden="true" />
-        <span className={styles.face} lang={card.lang} aria-hidden={!faceUp}>
-          {card.text}
+    <div className={styles.cell}>
+      <button
+        type="button"
+        className={styles.tile}
+        data-view={view}
+        disabled={disabled || view === 'matched'}
+        aria-hidden={view === 'matched' || undefined}
+        aria-label={faceUp ? undefined : `Закрытая карточка ${position}`}
+        aria-pressed={view === 'revealed'}
+        onClick={() => onFlip(card.id)}
+      >
+        <span className={styles.art}>
+          <img className={styles.closed} src={cardClosed} alt="" draggable={false} />
+          <span className={styles.open} aria-hidden={!faceUp}>
+            <img src={cardOpen} alt="" draggable={false} />
+            <span className={styles.word} lang={card.lang} data-size={wordSize(card.text)}>
+              {card.text}
+            </span>
+          </span>
         </span>
-      </span>
-    </button>
+      </button>
+    </div>
   )
 })

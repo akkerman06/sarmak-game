@@ -61,9 +61,8 @@ describe('сквозной сценарий демо', () => {
     expect(screen.getByRole('button', { name: 'Сагопши, закрыто' })).toBeDisabled()
 
     await user.click(await screen.findByRole('button', { name: /Совпадающие пары/ }))
-    await user.click(await screen.findByRole('button', { name: 'Начать игру' }))
 
-    const board = screen.getByRole('group', { name: 'Игровое поле' })
+    const board = await screen.findByRole('group', { name: 'Игровое поле' })
     for (let found = 0; found < demoWordPairs.length; found += 1) {
       const hidden = within(board).getAllByRole('button', { name: /Закрытая карточка/ })
       await user.click(hidden[0]!)
@@ -78,7 +77,7 @@ describe('сквозной сценарий демо', () => {
     expect(await screen.findByLabelText('Кристаллы: 453')).toBeInTheDocument()
     expect(screen.getByLabelText('Жизни: 5 из 9')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Далее' }))
+    await user.click(screen.getByRole('button', { name: /Далее/ }))
     expect(await screen.findByRole('heading', { name: 'Малгобек' })).toBeInTheDocument()
   })
 })

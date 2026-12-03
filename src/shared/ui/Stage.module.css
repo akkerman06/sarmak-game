@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #000;
+  background: var(--color-surface-base);
 }
 
 .stage {
@@ -15,5 +15,5 @@
   overflow: hidden;
   transform: scale(var(--stage-scale));
   transform-origin: center;
-  background: var(--color-bg);
+  background: var(--color-surface-base);
 }

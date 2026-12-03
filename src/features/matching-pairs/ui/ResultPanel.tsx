@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import type { RoundResult, WordPair } from '@/shared/api'
+import gemIcon from '@/shared/assets/ui/icon/gem.png'
+import heartIcon from '@/shared/assets/ui/icon/heart.png'
+import hourglassIcon from '@/shared/assets/ui/icon/hourglass.png'
 import { formatDuration } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import styles from './ResultPanel.module.css'
@@ -14,7 +17,7 @@ interface ResultPanelProps {
   onNext: () => void
 }
 
-/** Итог раунда: время, награды, ответы и действия после игры. */
+/** Панель «Игра завершена»: время, награды, ответы и действия после игры. */
 export function ResultPanel({
   result,
   pairs,
@@ -34,11 +37,14 @@ export function ResultPanel({
       </h2>
 
       <p className={styles.time}>
-        Время <strong>{formatDuration(stats.durationMs)}</strong>
+        <img className={styles.hourglass} src={hourglassIcon} alt="" />
+        Время
+        <span className={styles.timeValue}>{formatDuration(stats.durationMs)}</span>
       </p>
 
       <Button
         variant="ghost"
+        className={styles.answersToggle}
         aria-expanded={answersShown}
         onClick={() => setAnswersShown((shown) => !shown)}
       >
@@ -59,14 +65,23 @@ export function ResultPanel({
         <>
           <h3 className={styles.rewardsTitle}>Награды</h3>
           <ul className={styles.rewards}>
-            <li>
-              <span className={styles.rewardName}>Опыт</span>+{rewards.xp}
+            <li aria-label={`Опыт: плюс ${rewards.xp}`}>
+              <span className={styles.slot}>
+                <span className={styles.xpBadge}>XP</span>
+              </span>
+              <span aria-hidden="true">+{rewards.xp}</span>
             </li>
-            <li>
-              <span className={styles.rewardName}>Кристаллы</span>+{rewards.gems}
+            <li aria-label={`Кристаллы: плюс ${rewards.gems}`}>
+              <span className={styles.slot}>
+                <img src={gemIcon} alt="" />
+              </span>
+              <span aria-hidden="true">+{rewards.gems}</span>
             </li>
-            <li>
-              <span className={styles.rewardName}>Жизни</span>+{rewards.hearts}
+            <li aria-label={`Жизни: плюс ${rewards.hearts}`}>
+              <span className={styles.slot}>
+                <img src={heartIcon} alt="" />
+              </span>
+              <span aria-hidden="true">+{rewards.hearts}</span>
             </li>
           </ul>
         </>
@@ -77,10 +92,12 @@ export function ResultPanel({
           <Button variant="danger" onClick={onRestart}>
             Начать заново
           </Button>
-          <Button onClick={onNext}>Далее</Button>
+          <Button onClick={onNext}>
+            Далее <span aria-hidden="true">»</span>
+          </Button>
         </div>
       ) : (
-        <Button pending={claiming} onClick={onClaim}>
+        <Button className={styles.claim} pending={claiming} onClick={onClaim}>
           Забрать
         </Button>
       )}

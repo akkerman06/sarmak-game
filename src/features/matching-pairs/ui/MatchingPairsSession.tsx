@@ -13,7 +13,7 @@ export function MatchingPairsSession({ activityId, onExit }: MatchingPairsSessio
   const [attempt, setAttempt] = useState(1)
   const round = useMatchingPairsRound(activityId, attempt)
 
-  if (round.isPending) return <ScreenMessage title="Готовим карточки…" />
+  if (round.isPending) return <ScreenMessage title="Раскладываем карточки…" />
 
   if (round.isError) {
     return (

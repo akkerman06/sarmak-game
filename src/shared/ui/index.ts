@@ -1,3 +1,6 @@
 export { Button } from './Button'
+export { HudPill } from './HudPill'
+export { IconButton } from './IconButton'
 export { ScreenMessage } from './ScreenMessage'
+export { ScreenTitle } from './ScreenTitle'
 export { Stage } from './Stage'

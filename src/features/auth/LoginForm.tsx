@@ -1,5 +1,6 @@
 import { useId, type FormEvent } from 'react'
 import { isApiError } from '@/shared/api'
+import { env } from '@/shared/config/env'
 import { Button } from '@/shared/ui'
 import styles from './LoginForm.module.css'
 import { useLogin } from './useLogin'
@@ -63,6 +64,10 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       <Button type="submit" pending={login.isPending} className={styles.submit}>
         {login.isPending ? 'Входим…' : 'Войти'}
       </Button>
+
+      {env.apiMode === 'mock' ? (
+        <p className={styles.hint}>Демо-режим: подойдёт любая почта и пароль от 6 символов</p>
+      ) : null}
     </form>
   )
 }

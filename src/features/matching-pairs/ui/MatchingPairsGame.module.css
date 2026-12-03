@@ -1,61 +1,17 @@
-.center {
+/* Затемнение поля на паузе: слова на открытых карточках не должны читаться. */
+.pause {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.play {
-  position: absolute;
-  inset: 300px 200px auto;
+  inset: 310px 60px 30px;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.toolbar {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.timer {
-  min-width: 120px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
-  background: var(--color-surface);
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.progress {
-  height: 16px;
-  overflow: hidden;
-  border-radius: var(--radius-round);
-  background: var(--color-surface-strong);
-}
-
-.progressFill {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #b88a2c, var(--color-gold-strong));
-  transition: width var(--duration-base) var(--easing);
-}
-
-.boardArea {
-  position: relative;
-}
-
-.pauseOverlay {
-  position: absolute;
-  inset: -12px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-m);
-  background: rgb(8 10 14 / 92%);
-  font-family: var(--font-display);
-  font-size: 48px;
-  color: var(--color-gold);
+  justify-content: center;
+  gap: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-base);
+  opacity: 0.96;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-splash);
+  color: var(--color-text-level);
 }

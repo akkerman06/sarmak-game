@@ -1,6 +1,8 @@
 .board {
+  position: absolute;
+  top: 328px;
+  left: 50%;
   display: grid;
-  grid-template-columns: repeat(var(--columns), 1fr);
-  gap: var(--space-3);
-  width: 100%;
+  grid-auto-rows: 192px;
+  transform: translateX(-50%);
 }

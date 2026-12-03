@@ -1,16 +1,20 @@
 .root {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-5);
+  gap: 24px;
   text-align: center;
 }
 
 .title {
-  font-family: var(--font-display);
-  font-size: 36px;
-  color: var(--color-gold);
+  padding: 12px 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-overlay-strong);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-level);
 }

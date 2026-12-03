@@ -13,6 +13,8 @@ export interface MatchingPairsGameOptions {
   mismatchDelayMs?: number
   /** Как часто обновляется таймер раунда. */
   tickIntervalMs?: number
+  /** Начать раунд сразу после раскладки, без отдельной кнопки. */
+  autoStart?: boolean
 }
 
 export interface MatchingPairsGame {
@@ -30,11 +32,15 @@ export interface MatchingPairsGame {
  */
 export function useMatchingPairsGame(
   pairs: readonly WordPair[],
-  { mismatchDelayMs = 900, tickIntervalMs = 250 }: MatchingPairsGameOptions = {},
+  { mismatchDelayMs = 900, tickIntervalMs = 250, autoStart = false }: MatchingPairsGameOptions = {},
 ): MatchingPairsGame {
   const [state, dispatch] = useReducer(gameReducer, pairs, (initialPairs) =>
     createInitialState(createDeck(initialPairs)),
   )
+
+  useEffect(() => {
+    if (autoStart) dispatch({ type: 'start' })
+  }, [autoStart])
 
   const mismatchShown = isMismatchShown(state)
   useEffect(() => {

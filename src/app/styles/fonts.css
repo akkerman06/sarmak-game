@@ -1,0 +1,17 @@
+/*
+ * Шрифты из UI Kit, файлы лежат в сборке (пакеты @fontsource), CDN не нужен.
+ * cyrillic-ext подключён ради буквы «Ӏ» (палочка) в ингушских словах.
+ *
+ * Marcellus SC из макета не подключён: в нём нет кириллицы, и Figma сама
+ * подставляет запасной шрифт. До решения дизайнера роли Label и Button/L
+ * набираются шрифтом Forum.
+ */
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/cyrillic-400.css';
+@import '@fontsource/eb-garamond/cyrillic-ext-400.css';
+@import '@fontsource/forum/latin-400.css';
+@import '@fontsource/forum/cyrillic-400.css';
+@import '@fontsource/forum/cyrillic-ext-400.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/cyrillic-400.css';
+@import '@fontsource/inter/latin-700-italic.css';

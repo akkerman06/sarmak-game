@@ -1,19 +1,31 @@
+/*
+ * Кнопки Desktop/Button. Рамки пока собраны на CSS: растровые заготовки
+ * ui/frame/desktop-btn-primary и desktop-btn-secondary ещё не выгружены из Figma.
+ */
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 52px;
-  padding: 0 var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
-  font-family: var(--font-display);
-  font-size: 24px;
-  color: var(--color-gold-strong);
+  gap: 12px;
+  height: 54px;
+  padding: 0 32px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  font-family: var(--font-label);
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  color: var(--color-text-level);
   cursor: pointer;
   transition:
-    background-color var(--duration-fast) var(--easing),
+    filter var(--duration-fast) var(--easing),
     transform var(--duration-fast) var(--easing);
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.15);
 }
 
 .button:active:not(:disabled) {
@@ -22,29 +34,22 @@
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  filter: saturate(0.4) brightness(0.8);
 }
 
 .primary {
-  background: var(--color-primary);
-}
-
-.primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background-image: var(--gradient-button-green), var(--gradient-gold-frame);
 }
 
 .danger {
-  background: var(--color-danger);
-}
-
-.danger:hover:not(:disabled) {
-  background: var(--color-danger-hover);
+  background-image: var(--gradient-button-red), var(--gradient-gold-frame);
 }
 
 .ghost {
-  background: var(--color-surface-strong);
-}
-
-.ghost:hover:not(:disabled) {
-  background: #1a2029;
+  height: 51px;
+  background-image:
+    linear-gradient(var(--color-surface-pill), var(--color-surface-pill)),
+    var(--gradient-gold-frame);
+  border-width: 1px;
+  color: var(--color-text-primary);
 }

@@ -1,84 +1,191 @@
+/*
+ * Координаты из макета «Совпадающие пары · Шаг 7 и 8», пересчитаны
+ * от левого верхнего угла подложки панели (364,270 в кадре, 814×549).
+ * Рамка панели пока собрана на CSS: заготовка ui/frame/desktop-panel
+ * с резными углами ещё не выгружена из Figma.
+ */
 .panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  width: 760px;
-  padding: var(--space-6) var(--space-7);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-m);
-  background: var(--color-surface);
+  position: absolute;
+  top: 270px;
+  left: 364px;
+  z-index: 1;
+  width: 814px;
+  height: 549px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(var(--color-surface-panel), var(--color-surface-panel)) padding-box,
+    var(--gradient-gold-frame) border-box;
+  backdrop-filter: blur(var(--effect-panel-blur));
+  animation: appear var(--duration-base) var(--easing);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.panel > * {
+  position: absolute;
 }
 
 .title {
-  font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 500;
-  color: var(--color-gold);
+  top: 14px;
+  left: 0;
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  line-height: 62px;
+  text-align: center;
+  color: var(--color-text-level);
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  top: 78px;
+  left: 224px;
+  width: 375px;
+  height: 1px;
+  background: var(--gradient-gold-bright);
+  opacity: 0.6;
 }
 
 .time {
-  min-width: 360px;
-  padding: var(--space-2) var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-s);
-  background: var(--color-surface-strong);
-  font-family: var(--font-display);
-  font-size: 26px;
-  text-align: center;
+  top: 110px;
+  left: 221px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 395px;
+  height: 51px;
+  border: 1px solid rgb(217 181 106 / 55%);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-pill);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
 }
 
-.time strong {
-  margin-left: var(--space-4);
-  font-weight: 500;
+.hourglass {
+  position: absolute;
+  top: -9px;
+  left: 38px;
+  width: 45px;
+  height: 68px;
+}
+
+.timeValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.answersToggle {
+  top: 186px;
+  left: 219px;
+  width: 395px;
 }
 
 .rewardsTitle {
-  font-family: var(--font-display);
-  font-size: 24px;
+  top: 240px;
+  left: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-xl);
   font-weight: 400;
-  color: var(--color-text-muted);
+  line-height: 53px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.rewardsTitle::before,
+.rewardsTitle::after {
+  content: '';
+  position: absolute;
+  top: 27px;
+  width: 200px;
+  height: 1px;
+  background: rgb(189 156 123 / 45%);
+}
+
+.rewardsTitle::before {
+  left: 75px;
+}
+
+.rewardsTitle::after {
+  right: 75px;
 }
 
 .rewards {
+  top: 303px;
+  left: 245px;
   display: flex;
-  gap: var(--space-6);
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 22px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  text-align: center;
 }
 
 .rewards li {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
+  gap: 4px;
+  width: 95px;
 }
 
-.rewardName {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--color-text-muted);
+.slot {
+  display: grid;
+  place-items: center;
+  width: 95px;
+  height: 88px;
+  border: 1px solid rgb(217 181 106 / 45%);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-pill);
+}
+
+.xpBadge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-text-level);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-level);
 }
 
 .answers {
+  top: 250px;
+  left: 60px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2) var(--space-5);
-  width: 100%;
+  gap: 10px 24px;
+  width: 690px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-display);
-  font-size: 22px;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
   text-align: center;
 }
 
+.claim {
+  top: 457px;
+  left: 229px;
+  width: 375px;
+}
+
 .actions {
+  top: 453px;
+  left: 31px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-  width: 100%;
+  grid-template-columns: 375px 375px;
+  gap: 11px;
 }

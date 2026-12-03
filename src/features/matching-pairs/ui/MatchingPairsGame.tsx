@@ -1,12 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { MatchingPairsRound } from '@/shared/api'
+import pauseImage from '@/shared/assets/ui/hud/button-pause.png'
+import soundImage from '@/shared/assets/ui/hud/button-sound.png'
+import hourglassIcon from '@/shared/assets/ui/icon/hourglass.png'
 import { formatDuration } from '@/shared/lib'
-import { Button, ScreenMessage } from '@/shared/ui'
-import { selectProgress } from '../model/engine'
+import { Button, HudPill, IconButton, ScreenMessage } from '@/shared/ui'
 import { useMatchingPairsGame } from '../model/useMatchingPairsGame'
 import { useClaimRewards, useCompleteRound } from '../model/useRound'
 import { Board } from './Board'
 import styles from './MatchingPairsGame.module.css'
+import { ProgressBar } from './ProgressBar'
 import { ResultPanel } from './ResultPanel'
 
 interface MatchingPairsGameProps {
@@ -15,11 +18,13 @@ interface MatchingPairsGameProps {
   onExit: () => void
 }
 
-/** Один раунд игры от заставки до получения наград. */
+/** Один раунд игры от раскладки карточек до получения наград. */
 export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGameProps) {
-  const game = useMatchingPairsGame(round.pairs)
+  const game = useMatchingPairsGame(round.pairs, { autoStart: true })
   const complete = useCompleteRound(round.roundId)
   const claim = useClaimRewards(round.roundId)
+  // Звуков в демо ещё нет. Кнопка хранит выбор игрока, чтобы подключить их без правок экрана.
+  const [muted, setMuted] = useState(false)
 
   const { state } = game
   const { phase, elapsedMs, moves, mistakes } = state
@@ -31,13 +36,17 @@ export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGam
     }
   }, [phase, resultNotSent, sendResult, elapsedMs, moves, mistakes])
 
-  if (phase === 'ready') {
-    return (
-      <div className={styles.center}>
-        <Button onClick={game.start}>Начать игру</Button>
-      </div>
-    )
-  }
+  const timer = (
+    <HudPill
+      x={521}
+      y={11}
+      icon={hourglassIcon}
+      iconBox={{ x: 11, y: -1, width: 45, height: 68 }}
+      label={`Время раунда: ${formatDuration(elapsedMs)}`}
+    >
+      {formatDuration(elapsedMs, { padMinutes: false })}
+    </HudPill>
+  )
 
   if (phase === 'finished') {
     if (complete.isError) {
@@ -52,7 +61,8 @@ export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGam
     if (!complete.data) return <ScreenMessage title="Считаем награды…" />
 
     return (
-      <div className={styles.center}>
+      <>
+        {timer}
         <ResultPanel
           result={complete.data}
           pairs={round.pairs}
@@ -62,43 +72,46 @@ export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGam
           onRestart={onRestart}
           onNext={onExit}
         />
-      </div>
+      </>
     )
   }
 
   const paused = phase === 'paused'
-  const progress = selectProgress(state)
 
   return (
-    <div className={styles.play}>
-      <div className={styles.toolbar}>
-        <Button variant="ghost" onClick={paused ? game.resume : game.pause}>
-          {paused ? 'Продолжить' : 'Пауза'}
-        </Button>
-        <p className={styles.timer} aria-label="Время раунда">
-          {formatDuration(elapsedMs)}
-        </p>
-      </div>
+    <>
+      {timer}
+      <IconButton
+        image={pauseImage}
+        label="Пауза"
+        x={105}
+        y={171}
+        aria-pressed={paused}
+        onClick={paused ? game.resume : game.pause}
+      />
+      <IconButton
+        image={soundImage}
+        label="Звук"
+        x={186}
+        y={172}
+        aria-pressed={muted}
+        onClick={() => setMuted((current) => !current)}
+      />
 
-      <div
-        className={styles.progress}
-        role="progressbar"
-        aria-label="Найдено пар"
-        aria-valuemin={0}
-        aria-valuemax={round.pairs.length}
-        aria-valuenow={state.matchedPairIds.length}
-      >
-        <div className={styles.progressFill} style={{ width: `${progress * 100}%` }} />
-      </div>
+      <ProgressBar
+        value={state.matchedPairIds.length}
+        max={round.pairs.length}
+        label="Найдено пар"
+      />
 
-      <div className={styles.boardArea}>
-        <Board state={state} columns={round.columns} onFlip={game.flip} />
-        {paused ? (
-          <div className={styles.pauseOverlay}>
-            <p>Пауза</p>
-          </div>
-        ) : null}
-      </div>
-    </div>
+      <Board state={state} columns={round.columns} onFlip={game.flip} />
+
+      {paused ? (
+        <div className={styles.pause} role="status">
+          <p>Пауза</p>
+          <Button onClick={game.resume}>Продолжить</Button>
+        </div>
+      ) : null}
+    </>
   )
 }
