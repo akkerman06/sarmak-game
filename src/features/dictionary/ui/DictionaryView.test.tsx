@@ -84,6 +84,19 @@ describe('экран словаря', () => {
     expect(within(card()).getByText(/Примеры к этому слову появятся/)).toBeInTheDocument()
   })
 
+  it('при перелистывании оставляет на карточке только текущее слово', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+
+    for (const word of ['Дулх', 'Фуаш', 'Тух', 'Маькх', 'Нахча']) {
+      await user.click(screen.getByRole('button', { name: `Открыть слово ${word}` }))
+    }
+
+    expect(within(card()).getAllByRole('heading', { level: 2 })).toHaveLength(1)
+    expect(within(card()).getByRole('heading', { level: 2 })).toHaveTextContent('Нахча')
+    expect(within(card()).getAllByText('сущ.')).toHaveLength(1)
+  })
+
   it('переходит к слову той же темы прямо с карточки', async () => {
     const user = userEvent.setup()
     render(<Harness />)

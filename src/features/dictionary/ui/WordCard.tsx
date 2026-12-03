@@ -48,7 +48,7 @@ export function WordCard({
     <article className={styles.card} aria-label={entry ? `Слово ${entry.word}` : 'Карточка слова'}>
       <div className={styles.paper}>
         {entry ? (
-          <div key={turns} className={styles.content}>
+          <div key={`content-${turns}`} className={styles.content}>
             <h2 className={styles.word} lang="inh" style={line(0)}>
               {entry.word}
             </h2>
@@ -136,7 +136,10 @@ export function WordCard({
             Выберите слово в списке, и здесь откроется его карточка.
           </p>
         )}
-        {turns > 0 ? <div key={turns} className={styles.leaf} aria-hidden="true" /> : null}
+        {/* Ключи листа и содержимого разные: соседи с одинаковым ключом задваиваются. */}
+        {turns > 0 ? (
+          <div key={`leaf-${turns}`} className={styles.leaf} aria-hidden="true" />
+        ) : null}
       </div>
     </article>
   )

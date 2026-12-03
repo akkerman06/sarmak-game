@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { DESKTOP_STAGE, DESKTOP_STAGE_MAX_SCALE } from '@/shared/config/design'
 import { prefersReducedMotion } from '@/shared/lib'
 import styles from './Stage.module.css'
+import { setStageScale } from './stageScale'
 
 interface StageProps {
   children: ReactNode
@@ -34,6 +35,7 @@ export function Stage({ children, size = DESKTOP_STAGE }: StageProps) {
         DESKTOP_STAGE_MAX_SCALE,
       )
       viewport.style.setProperty('--stage-scale', String(scale))
+      setStageScale(scale)
     }
 
     update()

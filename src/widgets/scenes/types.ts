@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react'
-import type { ParticleLayer } from '@/shared/ui'
+import type { ParticleLayer, ResponsiveImage } from '@/shared/ui'
 
 /** Описание живого фона экрана: иллюстрация, частицы и декор поверх неё. */
 export interface SceneConfig {
-  background: string
+  background: ResponsiveImage
   /** Глубина параллакса фона в пикселях. Ноль делает фон неподвижным. */
   depth: number
   particles: readonly ParticleLayer[]

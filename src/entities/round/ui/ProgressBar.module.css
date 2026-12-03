@@ -4,8 +4,6 @@
  */
 .bar {
   position: absolute;
-  top: 257px;
-  left: 120px;
   width: 1200.5px;
   height: 42.5px;
   background: url('@/shared/assets/games/matching-pairs/progress-track@2x.png') center / 100% 100%

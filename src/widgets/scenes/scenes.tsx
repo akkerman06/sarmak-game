@@ -1,9 +1,19 @@
 import type { CSSProperties } from 'react'
-import dictionaryBackground from '@/shared/assets/screens/dictionary/background.webp'
-import sunsetBackground from '@/shared/assets/games/matching-pairs/background.webp'
-import locationBackground from '@/shared/assets/screens/location/background.webp'
-import loginBackground from '@/shared/assets/screens/login/background.webp'
-import mapBackground from '@/shared/assets/screens/map/background.webp'
+import dictionaryAvif1x from '@/shared/assets/screens/dictionary/background@1x.avif'
+import dictionaryFallback from '@/shared/assets/screens/dictionary/background@1x.webp'
+import dictionaryAvif2x from '@/shared/assets/screens/dictionary/background@2x.avif'
+import sunsetAvif1x from '@/shared/assets/games/matching-pairs/background@1x.avif'
+import sunsetFallback from '@/shared/assets/games/matching-pairs/background@1x.webp'
+import sunsetAvif2x from '@/shared/assets/games/matching-pairs/background@2x.avif'
+import locationAvif1x from '@/shared/assets/screens/location/background@1x.avif'
+import locationFallback from '@/shared/assets/screens/location/background@1x.webp'
+import locationAvif2x from '@/shared/assets/screens/location/background@2x.avif'
+import loginAvif1x from '@/shared/assets/screens/login/background@1x.avif'
+import loginFallback from '@/shared/assets/screens/login/background@1x.webp'
+import loginAvif2x from '@/shared/assets/screens/login/background@2x.avif'
+import mapAvif1x from '@/shared/assets/screens/map/background@1x.avif'
+import mapFallback from '@/shared/assets/screens/map/background@1x.webp'
+import mapAvif2x from '@/shared/assets/screens/map/background@2x.avif'
 import styles from './decor.module.css'
 import type { SceneConfig } from './types'
 
@@ -23,7 +33,7 @@ const FIREFLY = '226, 255, 130'
 
 /** Ночная долина на экране входа: звёзды, огни башен, светлячки у реки. */
 export const loginScene: SceneConfig = {
-  background: loginBackground,
+  background: { avif1x: loginAvif1x, avif2x: loginAvif2x, fallback: loginFallback, width: 1440 },
   depth: 10,
   particles: [
     {
@@ -71,7 +81,7 @@ export const loginScene: SceneConfig = {
 
 /** Закатная долина в игре: светлячки и тёплое дыхание солнца над хребтом. */
 export const sunsetScene: SceneConfig = {
-  background: sunsetBackground,
+  background: { avif1x: sunsetAvif1x, avif2x: sunsetAvif2x, fallback: sunsetFallback, width: 1440 },
   depth: 8,
   particles: [
     {
@@ -107,7 +117,12 @@ export const sunsetScene: SceneConfig = {
 
 /** Гнездо в Малгобеке: свет сквозь листву, пыль в лучах, сияние яйца, водопад. */
 export const locationScene: SceneConfig = {
-  background: locationBackground,
+  background: {
+    avif1x: locationAvif1x,
+    avif2x: locationAvif2x,
+    fallback: locationFallback,
+    width: 1440,
+  },
   depth: 8,
   particles: [
     {
@@ -168,7 +183,7 @@ export const locationScene: SceneConfig = {
 
 /** Карта региона: фон неподвижен, над ним плывут тени облаков и мерцают огни сёл. */
 export const mapScene: SceneConfig = {
-  background: mapBackground,
+  background: { avif1x: mapAvif1x, avif2x: mapAvif2x, fallback: mapFallback, width: 1440 },
   depth: 0,
   particles: [
     {
@@ -220,7 +235,12 @@ const PETALS = [
 
 /** Старый город на закате в словаре: солнце, фонарь, лепестки и тёплая пыль. */
 export const dictionaryScene: SceneConfig = {
-  background: dictionaryBackground,
+  background: {
+    avif1x: dictionaryAvif1x,
+    avif2x: dictionaryAvif2x,
+    fallback: dictionaryFallback,
+    width: 1440,
+  },
   depth: 9,
   particles: [
     {

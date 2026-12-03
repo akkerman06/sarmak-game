@@ -40,7 +40,7 @@ src/
     matching-pairs/
       model/  игровая логика без React (engine.ts) и хуки
       ui/     компоненты игры
-  entities/   предметные сущности: session, player
+  entities/   предметные сущности: session, player, round (итог раунда и награды)
   shared/     api, ui-кит, утилиты, конфиг
 ```
 

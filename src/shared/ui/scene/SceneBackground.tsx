@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { Picture, type ResponsiveImage } from '../Picture'
 import styles from './SceneBackground.module.css'
 
 interface SceneBackgroundProps {
-  image: string
+  image: ResponsiveImage
   /**
    * Глубина параллакса в пикселях: на сколько фон смещается за указателем.
    * Ноль отключает и параллакс, и медленный дрейф. Это нужно экранам,
@@ -27,7 +28,8 @@ export function SceneBackground({ image, depth = 8, children }: SceneBackgroundP
       style={{ '--depth': depth } as CSSProperties}
       aria-hidden="true"
     >
-      <img className={styles.image} src={image} alt="" draggable={false} />
+      {/* Первый экран виден сразу, поэтому фон грузится с высоким приоритетом. */}
+      <Picture className={styles.image} image={image} fetchPriority="high" decoding="async" />
       {children}
     </div>
   )

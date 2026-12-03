@@ -17,7 +17,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const isAuthorized = useSessionStore((state) => state.accessToken !== null)
-  useStageBackdrop(loginScene.background)
+  useStageBackdrop(loginScene.background.fallback)
 
   const state = location.state as { from?: string } | null
   const destination = state?.from ?? routes.map

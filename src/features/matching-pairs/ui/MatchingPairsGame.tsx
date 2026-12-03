@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ProgressBar, ResultPanel, RewardFlight, useClaimRewards } from '@/entities/round'
 import type { MatchingPairsRound } from '@/shared/api'
 import pauseImage from '@/shared/assets/ui/hud/button-pause@2x.png'
 import soundImage from '@/shared/assets/ui/hud/button-sound@2x.png'
@@ -6,13 +7,10 @@ import hourglassIcon from '@/shared/assets/ui/icon/hourglass@2x.png'
 import { formatDuration } from '@/shared/lib'
 import { Button, HudPill, IconButton, ScreenMessage, useAmbient } from '@/shared/ui'
 import { useMatchingPairsGame } from '../model/useMatchingPairsGame'
-import { useClaimRewards, useCompleteRound } from '../model/useRound'
+import { useCompleteRound } from '../model/useRound'
 import { Board } from './Board'
 import { cardCenter } from './boardGeometry'
 import styles from './MatchingPairsGame.module.css'
-import { ProgressBar } from './ProgressBar'
-import { ResultPanel } from './ResultPanel'
-import { RewardFlight } from './RewardFlight'
 
 interface MatchingPairsGameProps {
   round: MatchingPairsRound
