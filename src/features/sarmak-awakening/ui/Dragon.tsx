@@ -11,8 +11,12 @@ interface DragonProps {
   x: number
   y: number
   scale?: number
-  /** Смещение проснувшегося саьрмака, чтобы он не закрывал интерфейс. */
+  /** Масштаб проснувшегося саьрмака. В углу экрана он меньше, чтобы не закрывать интерфейс. */
+  awakeScale?: number
+  /** Смещение проснувшегося саьрмака от точки, где он спал. */
   awakeShift?: readonly [number, number]
+  /** Куда саьрмак выдыхает пламя: от края экрана к середине или вверх. */
+  breath?: 'left' | 'right' | 'up'
   /** Растёт на единицу, когда игрок сделал что-то хорошее: саьрмак подпрыгивает. */
   cheers?: number
   /** Растёт на единицу при ошибке игрока: саьрмак мотает головой и фыркает дымом. */
@@ -22,7 +26,11 @@ interface DragonProps {
 }
 
 const FLAME_COLORS = ['255, 214, 110', '255, 150, 50', '255, 96, 36'] as const
-const UP = -Math.PI / 2
+const BREATH_DIRECTION = {
+  left: (-Math.PI * 5) / 6,
+  right: -Math.PI / 6,
+  up: -Math.PI / 2,
+} as const
 
 const box = (pose: DragonPose): CSSProperties => ({
   left: pose.dx - pose.width / 2,
@@ -43,7 +51,9 @@ export function Dragon({
   x,
   y,
   scale = 1,
+  awakeScale = scale,
   awakeShift = [0, 0],
+  breath = 'up',
   cheers = 0,
   refusals = 0,
   name,
@@ -69,12 +79,12 @@ export function Dragon({
           if (!origin) return
           ambient.burst(origin.x, origin.y, {
             kind: kindOfBreath,
-            count: kindOfBreath === 'flame' ? 9 : 5,
+            count: kindOfBreath === 'flame' ? 10 : 5,
             color:
               kindOfBreath === 'flame' ? FLAME_COLORS[step % FLAME_COLORS.length] : '210, 214, 224',
             power,
-            direction: UP + Math.sin(step * 1.7) * 0.25,
-            spread: 0.55,
+            direction: BREATH_DIRECTION[breath] + Math.sin(step * 1.7) * 0.18,
+            spread: 0.45,
           })
         }, step * 70),
       )
@@ -121,7 +131,7 @@ export function Dragon({
         const origin = nappingRef.current && stagePoint(nappingRef.current)
         if (origin) ambient.burst(origin.x, origin.y, { count: 34, power: 330 })
       }, 420),
-      setTimeout(() => timers.push(...breathe('flame', 7, 300)), 1150),
+      setTimeout(() => timers.push(...breathe('flame', 9, 460)), 1150),
     ]
     return () => timers.forEach(clearTimeout)
     // Эффект следит только за переходом «спит → проснулся».
@@ -165,17 +175,22 @@ export function Dragon({
       return
     }
     hop()
-    breathe('flame', 3, 220)
+    breathe('flame', 4, 380)
   }
 
+  // Проснувшийся саьрмак может быть меньше спящего: масштаб считается от точки посадки.
+  const zoom = awakeScale / scale
   const pose = awake ? spec.awake : spec.asleep
+  const poseZoom = awake ? zoom : 1
   const touch: CSSProperties = {
-    left: pose.dx - pose.width * 0.3,
-    top: pose.sink - pose.height * 0.88,
-    width: pose.width * 0.6,
+    left: (pose.dx - pose.width * 0.3) * poseZoom,
+    top: (pose.sink - pose.height * 0.88) * poseZoom,
+    width: pose.width * 0.6 * poseZoom,
     // Низ зоны нажатия не опускается на кнопки карточки под саьрмаком.
-    height: Math.min(pose.sink, 96) - (pose.sink - pose.height * 0.88),
-    transform: awake ? `translate(${awakeShift[0]}px, ${awakeShift[1]}px)` : undefined,
+    height: (Math.min(pose.sink, 96) - (pose.sink - pose.height * 0.88)) * poseZoom,
+    transform: awake
+      ? `translate(${awakeShift[0] / scale}px, ${awakeShift[1] / scale}px)`
+      : undefined,
   }
 
   return (
@@ -188,8 +203,9 @@ export function Dragon({
           left: x,
           top: y,
           '--scale': scale,
-          '--shift-x': `${awakeShift[0]}px`,
-          '--shift-y': `${awakeShift[1]}px`,
+          '--shift-x': `${awakeShift[0] / scale}px`,
+          '--shift-y': `${awakeShift[1] / scale}px`,
+          '--zoom': zoom,
           '--blink': `${spec.awake.blinkSeconds}s`,
         } as CSSProperties
       }
@@ -210,7 +226,14 @@ export function Dragon({
 
           <span className={styles.flash} />
 
-          <div className={styles.pose} data-pose="awake" style={box(spec.awake)}>
+          <div
+            className={styles.pose}
+            data-pose="awake"
+            style={{
+              ...box(spec.awake),
+              transformOrigin: `${spec.awake.width / 2 - spec.awake.dx}px ${spec.awake.height - spec.awake.sink}px`,
+            }}
+          >
             <div className={styles.lean}>
               <div className={styles.body}>
                 <img className={styles.sprite} src={spec.awake.src} alt="" draggable={false} />

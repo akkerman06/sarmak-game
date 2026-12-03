@@ -12,6 +12,8 @@ interface StudyCardProps {
   dragon: DragonKind
   /** Какая строка стоит первой: в макете у месяцев перевод, у дня недели слово. */
   lead: 'translation' | 'native'
+  /** Куда саьрмак карточки выдыхает пламя. */
+  breath?: 'left' | 'right' | 'up'
   heard: boolean
   spoken: boolean
   x: number
@@ -30,6 +32,7 @@ export function StudyCard({
   word,
   dragon,
   lead,
+  breath,
   heard,
   spoken,
   x,
@@ -65,6 +68,7 @@ export function StudyCard({
         awake={heard && spoken}
         x={205}
         y={0}
+        breath={breath}
         cheers={Number(heard) + Number(spoken)}
         name={`Саьрмак слова «${word.translation}»`}
       />

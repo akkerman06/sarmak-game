@@ -14,8 +14,8 @@
 /* Счётчик разбуженных саьрмаков справа под шапкой. */
 .counter {
   position: absolute;
-  top: 112px;
-  left: 1262px;
+  top: 240px;
+  left: 28px;
   z-index: 2;
   display: flex;
   gap: 8px;
@@ -50,7 +50,7 @@
 @keyframes counter-in {
   from {
     opacity: 0;
-    transform: translateX(60px);
+    transform: translateX(-60px);
   }
 }
 
@@ -71,18 +71,21 @@
   }
 }
 
-/* «Персонаж» из шага 17: 496×513 в точке 944,488. */
+/*
+ * «Персонаж» из шага 17 макета. Там он стоит в точке 944,488 и закрывает
+ * кнопку «Далее», поэтому здесь он чуть меньше и сдвинут к правому краю.
+ */
 .hero {
   position: absolute;
-  top: 488px;
-  left: 944px;
+  top: 574px;
+  left: 1098px;
   z-index: 2;
-  width: 496px;
-  height: 513px;
+  width: 414px;
+  height: 428px;
   pointer-events: none;
   animation:
-    hero-in 900ms 700ms var(--easing) backwards,
-    hero-float 4.2s 1600ms ease-in-out infinite alternate;
+    hero-in 900ms 200ms var(--easing) backwards,
+    hero-float 4.2s 1100ms ease-in-out infinite alternate;
 }
 
 @keyframes hero-in {

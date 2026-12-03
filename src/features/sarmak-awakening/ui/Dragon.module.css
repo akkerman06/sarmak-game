@@ -183,7 +183,7 @@
 }
 
 .dragon[data-awake='true'] [data-pose='awake'] {
-  transform: translate(var(--shift-x), var(--shift-y));
+  transform: translate(var(--shift-x), var(--shift-y)) scale(var(--zoom, 1));
 }
 
 .dragon[data-awake='true'] [data-pose='awake'] .body {

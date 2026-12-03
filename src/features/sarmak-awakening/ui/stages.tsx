@@ -19,6 +19,8 @@ interface StageProps {
 /** Саьрмаки карточек слева направо, как в макете. */
 const CARD_DRAGONS: readonly DragonKind[] = ['dark', 'green', 'brown']
 const CARD_X = [45, 512, 968] as const
+/** Крайние саьрмаки дышат пламенем к середине экрана, средний вверх. */
+const CARD_BREATH = ['right', 'up', 'left'] as const
 
 /** Подсказка под заголовком: что нужно сделать на этапе. */
 function Hint({ children }: { children: string }) {
@@ -40,6 +42,7 @@ export function WordsStage({ round, state, dispatch }: StageProps) {
           word={word}
           dragon={CARD_DRAGONS[index % CARD_DRAGONS.length] ?? 'dark'}
           lead="translation"
+          breath={CARD_BREATH[index % CARD_BREATH.length]}
           heard={state.heard.includes(word.id)}
           spoken={state.spoken.includes(word.id)}
           x={CARD_X[index] ?? 45}
@@ -108,8 +111,9 @@ export function SentencesStage({ round, state, dispatch }: StageProps) {
         awake={heardCount === round.sentences.length}
         x={1162}
         y={918}
-        scale={0.62}
-        awakeShift={[150, 6]}
+        awakeScale={0.5}
+        awakeShift={[0, 28]}
+        breath="left"
         cheers={heardCount}
         name="Зелёный саьрмак"
       />
@@ -128,6 +132,7 @@ export function SpotlightStage({ round, state, dispatch }: StageProps) {
         word={word}
         dragon="dark"
         lead="native"
+        breath="right"
         heard={state.heard.includes(word.id)}
         spoken={state.spoken.includes(word.id)}
         x={111}
@@ -230,8 +235,9 @@ export function PairsStage({ round, state, dispatch }: StageProps) {
         awake={allMatched}
         x={1218}
         y={884}
-        scale={0.6}
-        awakeShift={[95, 70]}
+        awakeScale={0.6}
+        awakeShift={[90, 64]}
+        breath="left"
         cheers={state.matchedPairIds.length}
         refusals={state.mistakes}
         name="Бурый саьрмак"

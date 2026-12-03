@@ -65,9 +65,11 @@ export function SarmakAwakeningGame({ round, onRestart, onExit }: SarmakAwakenin
           onRestart={onRestart}
           onNext={onExit}
         />
-        {/* «Персонаж» из шага 17 макета: проводник с духом воды встречает игрока. */}
-        <img className={styles.hero} src={heroImage} alt="" draggable={false} />
         {claim.isPending || claim.isSuccess ? <RewardFlight /> : null}
+        {/* «Персонаж» из шага 17 макета: проводник с духом воды выходит после наград. */}
+        {claim.isSuccess ? (
+          <img className={styles.hero} src={heroImage} alt="" draggable={false} />
+        ) : null}
       </>
     )
   }
