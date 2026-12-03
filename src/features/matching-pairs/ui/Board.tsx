@@ -1,5 +1,6 @@
 import { isMismatchShown, selectCardView, type GameState } from '../model/engine'
 import styles from './Board.module.css'
+import { boardWidth, CELL_STEP_X } from './boardGeometry'
 import { CardTile } from './CardTile'
 
 interface BoardProps {
@@ -8,19 +9,16 @@ interface BoardProps {
   onFlip: (cardId: string) => void
 }
 
-/** Шаг сетки и поле слоя ячейки из макета, см. CardTile.module.css. */
-const CELL_STEP_X = 205
-const CELL_OVERHANG = 51
-
 export function Board({ state, columns, onFlip }: BoardProps) {
-  const locked = state.phase !== 'playing' || isMismatchShown(state)
+  const mismatch = isMismatchShown(state)
+  const locked = state.phase !== 'playing' || mismatch
 
   return (
     <div
       className={styles.board}
       style={{
         gridTemplateColumns: `repeat(${columns}, ${CELL_STEP_X}px)`,
-        width: columns * CELL_STEP_X + CELL_OVERHANG,
+        width: boardWidth(columns),
       }}
       role="group"
       aria-label="Игровое поле"
@@ -31,6 +29,7 @@ export function Board({ state, columns, onFlip }: BoardProps) {
           card={card}
           view={selectCardView(state, card)}
           position={index + 1}
+          mismatched={mismatch && state.revealedIds.includes(card.id)}
           disabled={locked}
           onFlip={onFlip}
         />

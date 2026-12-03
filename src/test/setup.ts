@@ -14,3 +14,13 @@ class ResizeObserverStub implements ResizeObserver {
   disconnect() {}
 }
 globalThis.ResizeObserver ??= ResizeObserverStub
+
+// В jsdom нет matchMedia. Тесты идут в режиме «уменьшить движение»:
+// так не запускаются частицы на canvas и покадровые пересчёты.
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+  }) as unknown as MediaQueryList

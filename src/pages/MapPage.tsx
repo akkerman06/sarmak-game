@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router'
 import { MapScenery, MapSidebar, RegionMapView, useRegionMap } from '@/features/map'
-import background from '@/shared/assets/screens/map/background.webp'
 import { routes } from '@/shared/config/routes'
 import { Button, ScreenMessage } from '@/shared/ui'
+import { mapScene } from '@/widgets/scenes'
 import { GameLayout } from './GameLayout'
 
 export default function MapPage() {
@@ -10,7 +10,7 @@ export default function MapPage() {
   const map = useRegionMap()
 
   return (
-    <GameLayout background={background}>
+    <GameLayout scene={mapScene}>
       {map.isPending ? <ScreenMessage title="Открываем карту…" /> : null}
       {map.isError ? (
         <ScreenMessage title="Не удалось загрузить карту" tone="alert">
@@ -18,9 +18,12 @@ export default function MapPage() {
         </ScreenMessage>
       ) : null}
       {map.data ? (
-        <RegionMapView map={map.data} onOpenNode={(node) => navigate(routes.location(node.id))} />
+        <RegionMapView
+          map={map.data}
+          onOpenNode={(node) => navigate(routes.location(node.id), { viewTransition: true })}
+        />
       ) : null}
-      <MapSidebar />
+      <MapSidebar onOpenDictionary={() => navigate(routes.dictionary, { viewTransition: true })} />
       <MapScenery />
     </GameLayout>
   )

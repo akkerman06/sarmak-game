@@ -1,5 +1,7 @@
 import type {
   AuthSession,
+  Dictionary,
+  DictionaryEntry,
   GameLocation,
   MatchingPairsRound,
   Player,
@@ -33,6 +35,10 @@ export interface ApiClient {
   completeMatchingPairs(roundId: string, stats: RoundStats): Promise<RoundResult>
   /** Зачисляет награды раунда игроку и возвращает обновлённый профиль. */
   claimRoundRewards(roundId: string): Promise<Player>
+
+  getDictionary(): Promise<Dictionary>
+  /** Добавляет слово в избранное или убирает из него. Возвращает обновлённую запись. */
+  setWordFavorite(entryId: string, isFavorite: boolean): Promise<DictionaryEntry>
 }
 
 export type ApiErrorCode =

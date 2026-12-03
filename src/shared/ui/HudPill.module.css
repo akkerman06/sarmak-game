@@ -32,3 +32,41 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
 }
+
+.pill {
+  animation: drop 520ms var(--easing) both;
+}
+
+.value {
+  animation: bump 480ms var(--easing);
+}
+
+.icon {
+  transition: transform var(--duration-base) var(--easing);
+}
+
+.pill:hover .icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    color: var(--color-text-level);
+    transform: scale(1.35);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

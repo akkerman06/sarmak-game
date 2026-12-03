@@ -16,6 +16,16 @@
   max-width: none;
   pointer-events: none;
   user-select: none;
+  animation: reveal 1100ms 150ms var(--easing) both;
+}
+
+/* Точки и маршрут проступают на карте, как чернила на пергаменте. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(1.8);
+    transform: scale(1.03);
+  }
 }
 
 .hotspots {

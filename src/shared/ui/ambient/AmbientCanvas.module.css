@@ -1,0 +1,13 @@
+.canvas,
+.front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Слой искр лежит поверх интерфейса: вспышка должна быть видна над карточками. */
+.front {
+  z-index: 5;
+}

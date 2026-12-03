@@ -130,3 +130,38 @@ for layer_name, kind in ICONS.items():
     icon = image.crop((0, 0, width, plate_top))
     icon = icon.crop(icon.getchannel('A').point(lambda value: 255 if value > 8 else 0).getbbox())
     save(icon, f'screens/location/activity-{kind}@2x.webp', 92)
+
+# Словарь Дошлорг. Панель со списком слов в макете один компонент, поэтому
+# отдельные детали вырезаются из его растра (координаты @2x, панель стоит
+# в точке 14,210 кадра).
+copy('dictionary', 'Фон', 'screens/dictionary/background.webp', quality=84, opaque=True)
+PANEL = 'Компонент · Панель со списком слов'
+copy('dictionary', PANEL, 'screens/dictionary/button-sound@2x.png', crop=(796, 212, 888, 304))
+
+# Лист карточки слова: вырезаем его и закрашиваем содержимое цветом бумаги
+# (он ровный, #F5EAD2), рамка и резные углы остаются.
+paper = Image.open(find('dictionary', PANEL)).convert('RGBA').crop((1808, 182, 2792, 1546))
+ink = paper.getpixel((300, 1200))
+for box in [(26, 86, 958, 1278), (86, 26, 898, 1338)]:
+    paper.paste(ink, box)
+save(paper, 'screens/dictionary/paper@2x.png')
+
+# Вкладки словаря. В макете подписи запечены в картинку, а активное состояние
+# нарисовано только у первой вкладки. Берём две пустые рамки (активную и обычную),
+# закрашивая подпись цветом фона той же строки, подписи приложение выводит текстом.
+panel = Image.open(find('dictionary', PANEL)).convert('RGBA')
+
+
+def blank_tab(frame_box, text_box, sample_x):
+    left, top, right, bottom = text_box
+    for y in range(top, bottom):
+        panel_row = panel.getpixel((sample_x, y))
+        for x in range(left, right):
+            panel.putpixel((x, y), panel_row)
+    return panel.crop(frame_box)
+
+
+save(blank_tab((25, 242, 286, 466), (60, 296, 254, 414), 52), 'screens/dictionary/tab-active@2x.png')
+save(blank_tab((25, 480, 286, 697), (60, 500, 276, 660), 52), 'screens/dictionary/tab-idle@2x.png')
+# Золотой орнамент слева от активной вкладки.
+save(panel.crop((6, 290, 25, 420)), 'screens/dictionary/tab-marker@2x.png')

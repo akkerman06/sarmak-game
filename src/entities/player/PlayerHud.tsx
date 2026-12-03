@@ -4,7 +4,7 @@ import menuIcons from '@/shared/assets/ui/hud/menu-icons@2x.png'
 import fireIcon from '@/shared/assets/ui/icon/fire@2x.png'
 import gemIcon from '@/shared/assets/ui/icon/gem@2x.png'
 import heartIcon from '@/shared/assets/ui/icon/heart@2x.png'
-import { HudPill } from '@/shared/ui'
+import { AnimatedNumber, HudPill } from '@/shared/ui'
 import styles from './PlayerHud.module.css'
 
 interface PlayerHudProps {
@@ -42,7 +42,9 @@ export function PlayerHud({ player }: PlayerHudProps) {
         aria-valuenow={player.xp}
       >
         <div className={styles.xpFill} style={{ width: `${xpPercent}%` }} />
-        <span className={styles.xpValue}>{player.xp}</span>
+        <span className={styles.xpValue}>
+          <AnimatedNumber value={player.xp} />
+        </span>
       </div>
 
       <HudPill
@@ -51,8 +53,9 @@ export function PlayerHud({ player }: PlayerHudProps) {
         icon={gemIcon}
         iconBox={{ x: 19, y: 11, width: 39, height: 39 }}
         label={`Кристаллы: ${player.gems}`}
+        bumpKey={player.gems}
       >
-        {player.gems}
+        <AnimatedNumber value={player.gems} />
       </HudPill>
       <HudPill
         x={857}
@@ -61,6 +64,7 @@ export function PlayerHud({ player }: PlayerHudProps) {
         icon={heartIcon}
         iconBox={{ x: 20, y: 8, width: 49, height: 49 }}
         label={`Жизни: ${player.hearts} из ${player.heartsMax}`}
+        bumpKey={player.hearts}
       >
         {player.hearts}/{player.heartsMax}
       </HudPill>

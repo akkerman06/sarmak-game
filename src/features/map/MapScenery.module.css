@@ -6,6 +6,33 @@
   width: 358px;
   height: 665px;
   user-select: none;
+  animation: from-right 700ms 300ms var(--easing) both;
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+}
+
+@keyframes from-below {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Саьрмак дышит и покачивается, приглашая поговорить. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1.025);
+  }
 }
 
 .online {
@@ -15,6 +42,7 @@
   width: 281px;
   height: 98px;
   user-select: none;
+  animation: from-right 700ms 420ms var(--easing) both;
 }
 
 .dialog {
@@ -28,9 +56,15 @@
   background: none;
 }
 
+.dialog {
+  animation: from-below 700ms 400ms var(--easing) both;
+}
+
 .dialog img {
   width: 100%;
   height: 100%;
+  transform-origin: 50% 80%;
+  animation: bob 3.6s ease-in-out infinite;
 }
 
 .footer {
@@ -44,6 +78,7 @@
   line-height: 19px;
   color: var(--color-text-primary);
   text-shadow: 0 1px 3px rgb(0 0 0 / 90%);
+  animation: from-below 700ms 550ms var(--easing) both;
 }
 
 .support {

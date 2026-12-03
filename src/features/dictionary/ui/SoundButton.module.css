@@ -1,0 +1,96 @@
+/* Кнопка из макета: диск 37 px, слой с тенью 46 px. */
+.button {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--easing);
+}
+
+.button img {
+  width: 100%;
+  height: 100%;
+  transition: filter var(--duration-fast) var(--easing);
+}
+
+.button:hover {
+  transform: scale(1.12);
+}
+
+.button:hover img {
+  filter: brightness(1.2) drop-shadow(0 0 8px rgb(246 221 143 / 70%));
+}
+
+.button:active {
+  transform: scale(0.92);
+}
+
+.feedback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Две звуковые волны расходятся от кнопки одна за другой. */
+.ring {
+  position: absolute;
+  inset: 5px;
+  border: 2px solid rgb(246 221 143 / 90%);
+  border-radius: 50%;
+  animation: wave 900ms var(--easing) both;
+}
+
+.ring + .ring {
+  animation-delay: 180ms;
+}
+
+@keyframes wave {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+.hint {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  z-index: 3;
+  padding: 4px 12px;
+  border: 1px solid rgb(157 128 52 / 80%);
+  border-radius: 14px;
+  background: rgb(11 13 17 / 94%);
+  font-family: var(--font-label);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-text-level);
+  white-space: nowrap;
+  animation: hint 1600ms var(--easing) both;
+}
+
+@keyframes hint {
+  0% {
+    opacity: 0;
+    transform: translate(-10px, -50%) scale(0.8);
+  }
+
+  14%,
+  78% {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(6px, -50%) scale(0.96);
+  }
+}

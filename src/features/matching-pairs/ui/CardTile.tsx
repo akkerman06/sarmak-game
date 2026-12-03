@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, type CSSProperties } from 'react'
 import cardClosed from '@/shared/assets/games/matching-pairs/card-closed@2x.webp'
 import cardOpen from '@/shared/assets/games/matching-pairs/card-open@2x.webp'
 import type { Card, CardView } from '../model/engine'
@@ -9,6 +9,8 @@ interface CardTileProps {
   view: CardView
   /** Порядковый номер на поле, нужен для подписи закрытой карточки. */
   position: number
+  /** Карточка открыта в несовпавшей паре и сейчас перевернётся обратно. */
+  mismatched: boolean
   disabled: boolean
   onFlip: (cardId: string) => void
 }
@@ -25,17 +27,19 @@ export const CardTile = memo(function CardTile({
   card,
   view,
   position,
+  mismatched,
   disabled,
   onFlip,
 }: CardTileProps) {
   const faceUp = view !== 'hidden'
 
   return (
-    <div className={styles.cell}>
+    <div className={styles.cell} style={{ '--index': position - 1 } as CSSProperties}>
       <button
         type="button"
         className={styles.tile}
         data-view={view}
+        data-mismatched={mismatched || undefined}
         disabled={disabled || view === 'matched'}
         aria-hidden={view === 'matched' || undefined}
         aria-label={faceUp ? undefined : `Закрытая карточка ${position}`}

@@ -8,6 +8,7 @@
   justify-content: center;
   gap: 24px;
   text-align: center;
+  animation: appear 400ms 150ms var(--easing) both;
 }
 
 .title {
@@ -17,4 +18,42 @@
   font-family: var(--font-serif);
   font-size: var(--font-size-xl);
   color: var(--color-text-level);
+}
+
+.loader {
+  position: relative;
+  width: 420px;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(217 181 106 / 60%);
+  border-radius: 7px;
+  background: var(--color-surface-pill);
+}
+
+.loader::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: inherit;
+  background: var(--gradient-gold-bright);
+  box-shadow: 0 0 14px rgb(246 221 143 / 70%);
+  animation: run 1.3s ease-in-out infinite;
+}
+
+@keyframes run {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }

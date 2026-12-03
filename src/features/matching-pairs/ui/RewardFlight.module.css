@@ -1,0 +1,66 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/*
+ * Дуга получается из двух вложенных движений: внешний элемент летит
+ * по горизонтали равномерно, внутренний по вертикали с разгоном.
+ */
+.path {
+  position: absolute;
+  animation: fly-x 820ms var(--delay) cubic-bezier(0.3, 0, 0.7, 1) both;
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  filter: drop-shadow(0 0 12px rgb(246 221 143 / 90%));
+  animation: fly-y 820ms var(--delay) cubic-bezier(0.5, -0.4, 0.9, 0.6) both;
+}
+
+.item img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.xp {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-text-level);
+  border-radius: 50%;
+  background: var(--color-surface-pill);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-text-level);
+}
+
+@keyframes fly-x {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+
+@keyframes fly-y {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1.2);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(var(--dy)) scale(0.45);
+  }
+}

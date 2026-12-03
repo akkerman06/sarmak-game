@@ -12,7 +12,7 @@
   isolation: isolate;
   border-radius: var(--radius-md);
   backdrop-filter: blur(var(--effect-panel-blur));
-  animation: appear var(--duration-base) var(--easing);
+  animation: appear 700ms var(--easing) both;
 }
 
 /*
@@ -33,10 +33,108 @@
   pointer-events: none;
 }
 
+/* Панель выезжает с лёгким перелётом, содержимое проявляется по очереди. */
 @keyframes appear {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.86);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.18) rotate(4deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.title {
+  animation: rise 500ms 350ms var(--easing) both;
+}
+
+.time {
+  animation: rise 500ms 450ms var(--easing) both;
+}
+
+.answersToggle {
+  animation: rise 500ms 550ms var(--easing) both;
+}
+
+.rewardsTitle {
+  animation: rise 500ms 650ms var(--easing) both;
+}
+
+.rewards li {
+  animation: pop 560ms var(--easing) both;
+}
+
+.rewards li:nth-child(1) {
+  animation-delay: 800ms;
+}
+
+.rewards li:nth-child(2) {
+  animation-delay: 950ms;
+}
+
+.rewards li:nth-child(3) {
+  animation-delay: 1100ms;
+}
+
+.claim,
+.actions {
+  animation: rise 500ms 1300ms var(--easing) both;
+}
+
+.answers li {
+  animation: rise 360ms var(--easing) both;
+}
+
+.answers li:nth-child(3n + 2) {
+  animation-delay: 70ms;
+}
+
+.answers li:nth-child(3n) {
+  animation-delay: 140ms;
+}
+
+/* Значки наград покачиваются, пока их не забрали. */
+.slot > * {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
   }
 }
 
@@ -197,6 +295,7 @@
 }
 
 .actions {
+  animation-delay: 150ms;
   top: 455px;
   left: 33px;
   display: grid;

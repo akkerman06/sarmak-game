@@ -10,6 +10,14 @@
   height: 42.5px;
   background: url('@/shared/assets/games/matching-pairs/progress-track@2x.png') center / 100% 100%
     no-repeat;
+  animation: bar-in 600ms 200ms var(--easing) both;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
 }
 
 .fill {
@@ -21,6 +29,26 @@
   height: 22px;
   border-radius: 11px;
   background: var(--gradient-gold-bright);
+  overflow: hidden;
   box-shadow: 0 0 12px rgb(246 221 143 / 60%);
-  transition: width 500ms var(--easing);
+  transition: width 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* По заполненной части шкалы постоянно бежит блик. */
+.fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 80%) 50%, transparent 65%);
+  animation: shine 2.6s ease-in-out infinite;
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
 }

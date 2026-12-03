@@ -1,6 +1,6 @@
 import { ApiError, type ApiClient } from '../client'
-import type { Player, RoundResult } from '../schemas'
-import { demoLocations, demoPlayer, demoRegionMap, demoWordPairs } from './fixtures'
+import type { DictionaryEntry, Player, RoundResult } from '../schemas'
+import { demoDictionary, demoLocations, demoPlayer, demoRegionMap, demoWordPairs } from './fixtures'
 
 export interface MockClientOptions {
   /** Искусственная задержка ответа, чтобы были видны состояния загрузки. */
@@ -30,6 +30,7 @@ export function createMockClient(options: MockClientOptions = {}): ApiClient {
   let roundCounter = 0
   const results = new Map<string, RoundResult & { claimed: boolean }>()
   const openRounds = new Set<string>()
+  const dictionary: DictionaryEntry[] = structuredClone(demoDictionary)
 
   const respond = async <T>(produce: () => T): Promise<T> => {
     if (latencyMs > 0) await new Promise((resolve) => setTimeout(resolve, latencyMs))
@@ -104,6 +105,21 @@ export function createMockClient(options: MockClientOptions = {}): ApiClient {
           player = applyRewards(player, result.rewards)
         }
         return player
+      }),
+
+    getDictionary: () =>
+      respond(() => {
+        requireAuth()
+        return { entries: dictionary }
+      }),
+
+    setWordFavorite: (entryId, isFavorite) =>
+      respond(() => {
+        requireAuth()
+        const entry = dictionary.find((candidate) => candidate.id === entryId)
+        if (!entry) throw new ApiError('not_found', 'Слово не найдено', 404)
+        entry.isFavorite = isFavorite
+        return entry
       }),
   }
 }

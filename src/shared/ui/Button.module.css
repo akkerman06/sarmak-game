@@ -18,14 +18,33 @@
   line-height: 1;
   white-space: nowrap;
   color: var(--color-text-primary);
+  overflow: hidden;
   cursor: pointer;
   transition:
     filter var(--duration-fast) var(--easing),
     transform var(--duration-fast) var(--easing);
 }
 
+/* Блик, который пробегает по кнопке при наведении. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0 -18px;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 28%) 50%, transparent 65%);
+  opacity: 0;
+  transform: translateX(-60%);
+  pointer-events: none;
+}
+
+.button:hover:not(:disabled)::after {
+  opacity: 1;
+  transform: translateX(60%);
+  transition: transform 650ms var(--easing);
+}
+
 .button:hover:not(:disabled) {
   filter: brightness(1.15);
+  transform: translateY(-1px);
 }
 
 .button:active:not(:disabled) {

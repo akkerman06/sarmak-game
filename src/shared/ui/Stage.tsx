@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { DESKTOP_STAGE, DESKTOP_STAGE_MAX_SCALE } from '@/shared/config/design'
+import { prefersReducedMotion } from '@/shared/lib'
 import styles from './Stage.module.css'
 
 interface StageProps {
@@ -20,6 +21,7 @@ interface StageProps {
  */
 export function Stage({ children, size = DESKTOP_STAGE }: StageProps) {
   const viewportRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current
@@ -40,9 +42,49 @@ export function Stage({ children, size = DESKTOP_STAGE }: StageProps) {
     return () => observer.disconnect()
   }, [size.width, size.height])
 
+  // Параллакс: сцена слегка смещается вслед за указателем. Положение отдаётся
+  // слоям через переменные --parallax-x и --parallax-y в диапазоне от −1 до 1.
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    if (prefersReducedMotion()) return
+
+    let targetX = 0
+    let targetY = 0
+    let currentX = 0
+    let currentY = 0
+    let frame = 0
+
+    const step = () => {
+      currentX += (targetX - currentX) * 0.06
+      currentY += (targetY - currentY) * 0.06
+      stage.style.setProperty('--parallax-x', currentX.toFixed(4))
+      stage.style.setProperty('--parallax-y', currentY.toFixed(4))
+      const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001
+      frame = settled ? 0 : requestAnimationFrame(step)
+    }
+
+    const onPointerMove = (event: PointerEvent) => {
+      targetX = (event.clientX / window.innerWidth) * 2 - 1
+      targetY = (event.clientY / window.innerHeight) * 2 - 1
+      if (!frame) frame = requestAnimationFrame(step)
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <div ref={viewportRef} className={styles.viewport}>
-      <div className={styles.stage} style={{ width: size.width, height: size.height }}>
+      <div
+        ref={stageRef}
+        className={styles.stage}
+        data-stage
+        style={{ width: size.width, height: size.height }}
+      >
         {children}
       </div>
     </div>

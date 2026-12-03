@@ -5,7 +5,15 @@
  * (кадр 1440×1024). Словарные пары предварительные, их должен проверить
  * носитель языка.
  */
-import type { Activity, GameLocation, MapNode, Player, RegionMap, WordPair } from '../schemas'
+import type {
+  Activity,
+  DictionaryEntry,
+  GameLocation,
+  MapNode,
+  Player,
+  RegionMap,
+  WordPair,
+} from '../schemas'
 
 const STAGE = { width: 1440, height: 1024 }
 
@@ -113,5 +121,51 @@ function pair(id: string, ru: string, inh: string): WordPair {
       { text: ru, lang: 'ru' },
       { text: inh, lang: 'inh' },
     ],
+  }
+}
+
+/**
+ * Словарь демо. Первые восемь слов и оба примера к слову «Маькх» взяты
+ * из макета экрана «Словарь», остальные слова пришли из игры «Совпадающие пары».
+ * Примеров у остальных слов нет: их даст редакция словаря вместе с контентом.
+ */
+export const demoDictionary: DictionaryEntry[] = [
+  entry('maqkh', 'Маькх', 'Хлеб', 'еда', true, [
+    'Кхерза\u0301 фуаш, тӀоа, даьттала йилла\u0301 нахча, дӀайхха маькха олг, хьехах даьккха\u0301 боккъал цӀена модз хьалхашкадера Нувсас хьаьшанна.',
+    'Цу къоргах кхоачам бола маькх, дулх, кхы хӀама а, хиво хьалъаратоттаргбоацаш кхера а буллар дай чу.',
+  ]),
+  entry('dulkh', 'Дулх', 'Мясо', 'еда', true),
+  entry('fuash', 'Фуаш', 'Яйца', 'еда', true),
+  entry('shura', 'Шура', 'Молоко', 'еда', false),
+  entry('toa', 'ТӀоа', 'Сметана', 'еда', true),
+  entry('nalkha', 'Налха', 'Масло', 'еда', true),
+  entry('nakhcha', 'Нахча', 'Сыр', 'еда', true),
+  entry('tukh', 'Тух', 'Соль', 'еда', true),
+  entry('khiy', 'Хий', 'Вода', 'природа', false),
+  entry('malkh', 'Малх', 'Солнце', 'природа', false),
+  entry('loam', 'Лоам', 'Гора', 'природа', false),
+  entry('nana', 'Нана', 'Мать', 'семья', false),
+  entry('da', 'Да', 'Отец', 'семья', false),
+  entry('govr', 'Говр', 'Конь', 'животные', false),
+  entry('borz', 'Борз', 'Волк', 'животные', false),
+  entry('dosh', 'Дош', 'Слово', 'речь', false),
+]
+
+function entry(
+  id: string,
+  word: string,
+  translation: string,
+  category: string,
+  isFavorite: boolean,
+  examples: string[] = [],
+): DictionaryEntry {
+  return {
+    id,
+    word,
+    translation,
+    partOfSpeech: 'noun',
+    category,
+    isFavorite,
+    examples: examples.map((text, index) => ({ id: `${id}-${index + 1}`, text })),
   }
 }

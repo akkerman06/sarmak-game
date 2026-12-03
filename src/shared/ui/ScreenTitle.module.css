@@ -19,4 +19,22 @@
   white-space: nowrap;
   text-align: center;
   color: var(--color-text-level);
+  animation: title-in 700ms 120ms var(--easing) both;
+}
+
+/* Плашка опускается сверху и слегка пружинит. */
+@keyframes title-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-46px) scale(0.92);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(6px) scale(1.02);
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
 }

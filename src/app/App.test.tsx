@@ -81,4 +81,20 @@ describe('сквозной сценарий демо', () => {
     await user.click(screen.getByRole('button', { name: /Далее/ }))
     expect(await screen.findByRole('heading', { name: 'Малгобек' })).toBeInTheDocument()
   })
+
+  it('открывает словарь из бокового меню карты', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+
+    await user.type(await screen.findByLabelText('Электронная почта'), 'player@example.com')
+    await user.type(screen.getByLabelText('Пароль'), 'secret-password')
+    await user.click(screen.getByRole('button', { name: 'Войти' }))
+    await user.click(await screen.findByRole('button', { name: 'Дошлорг, словарь' }))
+
+    expect(await screen.findByRole('heading', { name: 'Словарь' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Маькх' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Назад' }))
+    expect(await screen.findByRole('button', { name: 'Малгобек, открыто' })).toBeInTheDocument()
+  })
 })

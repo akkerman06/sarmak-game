@@ -13,6 +13,8 @@ export function ScreenMessage({ title, children, tone = 'status' }: ScreenMessag
   return (
     <div className={styles.root} role={tone}>
       <p className={styles.title}>{title}</p>
+      {/* У загрузки под текстом бежит золотая полоса, у ошибки её нет. */}
+      {tone === 'status' ? <span className={styles.loader} aria-hidden="true" /> : null}
       {children}
     </div>
   )
