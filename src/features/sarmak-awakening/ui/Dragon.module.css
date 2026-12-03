@@ -1,0 +1,335 @@
+/*
+ * Саьрмак стоит на точке: ось по горизонтали и линия, на которой он сидит.
+ * Слои поз заданы в пикселях макета относительно этой точки и масштабируются
+ * вместе. Анимируются только transform, opacity и filter.
+ */
+.dragon {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.scaled,
+.react {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.scaled {
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+}
+
+.react {
+  transform-origin: 0 0;
+}
+
+.pose {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.body,
+.lean {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.sprite,
+.glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Копия растра в режиме осветления: тёмная чешуя остаётся тёмной, а лавовые
+ * прожилки и гребни разгораются и гаснут в такт дыханию.
+ */
+.glow {
+  mix-blend-mode: screen;
+  filter: brightness(1.5) saturate(1.7) blur(2px);
+  opacity: 0;
+  animation: ember 3.8s ease-in-out infinite;
+}
+
+@keyframes ember {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* --- Сон: медленное дыхание и «z-z-Z» над головой --- */
+
+[data-pose='asleep'] .body {
+  animation: sleep-breath 3.8s ease-in-out infinite;
+}
+
+@keyframes sleep-breath {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(1.015, 1.05);
+  }
+}
+
+.snore {
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: rgb(245 234 210 / 90%);
+  text-shadow: 0 2px 6px rgb(0 0 0 / 70%);
+}
+
+.snore i {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0;
+  animation: snore 3.8s ease-out infinite;
+}
+
+.snore i:nth-child(2) {
+  font-size: 38px;
+  animation-delay: 0.5s;
+}
+
+.snore i:nth-child(3) {
+  font-size: 48px;
+  animation-delay: 1s;
+}
+
+@keyframes snore {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-8deg) scale(0.5);
+  }
+
+  25% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-46px, -92px) rotate(14deg) scale(1.15);
+  }
+}
+
+/* --- Пробуждение: спящий вздрагивает и сжимается, проснувшийся вырастает --- */
+
+.dragon[data-awake='true'] [data-pose='asleep'] {
+  animation: curl-away 620ms cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+  transform-origin: 50% 100%;
+}
+
+.dragon[data-awake='true'] .snore {
+  display: none;
+}
+
+@keyframes curl-away {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+    filter: brightness(1);
+  }
+
+  12% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+
+  24% {
+    transform: translateX(6px) rotate(2deg);
+  }
+
+  36% {
+    transform: translateX(-5px) rotate(-1.5deg);
+  }
+
+  48% {
+    transform: translateX(5px) rotate(1.5deg);
+    filter: brightness(1.5);
+  }
+
+  62% {
+    opacity: 1;
+    transform: scale(1.08, 0.82);
+    filter: brightness(2.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.7, 0.3);
+    filter: brightness(3);
+  }
+}
+
+.dragon[data-awake='false'] [data-pose='awake'] {
+  visibility: hidden;
+}
+
+.dragon[data-awake='true'] [data-pose='awake'] {
+  transform: translate(var(--shift-x), var(--shift-y));
+}
+
+.dragon[data-awake='true'] [data-pose='awake'] .body {
+  animation:
+    rise 980ms 460ms cubic-bezier(0.25, 1.2, 0.4, 1) backwards,
+    idle 3.4s 1440ms ease-in-out infinite;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18%) scale(0.25, 0.1);
+    filter: brightness(3);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-9%) scale(0.94, 1.16);
+    filter: brightness(1.6);
+  }
+
+  58% {
+    transform: translateY(0) scale(1.12, 0.9);
+  }
+
+  /* Взмах крыльев: тело дважды раздаётся в ширину. */
+  72% {
+    transform: translateY(-3%) scale(0.95, 1.06);
+    filter: brightness(1);
+  }
+
+  86% {
+    transform: translateY(0) scale(1.05, 0.97);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* Проснувшийся саьрмак дышит и слегка приседает. */
+@keyframes idle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  50% {
+    transform: translateY(-1.2%) scale(1.012, 1.028);
+  }
+}
+
+/* Саьрмак тянется за указателем и покачивает головой. */
+.dragon[data-awake='true'] .lean {
+  transform: rotate(calc(var(--parallax-x, 0) * 4deg)) translateX(calc(var(--parallax-x, 0) * 8px));
+  animation: sway 5.6s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    rotate: -1.1deg;
+  }
+
+  50% {
+    rotate: 1.1deg;
+  }
+}
+
+/* Веки: большую часть времени открыты, раз в несколько секунд смыкаются. */
+.lid {
+  position: absolute;
+  border-radius: 50%;
+  background-image: linear-gradient(rgb(255 255 255 / 8%), rgb(0 0 0 / 30%));
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 55%);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: blink var(--blink) 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  91% {
+    transform: scaleY(0);
+  }
+
+  93.5%,
+  95.5% {
+    transform: scaleY(1);
+  }
+
+  98%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+.mouth {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+/* Вспышка света в момент превращения. */
+.flash {
+  position: absolute;
+  top: -150px;
+  left: -160px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 250 220 / 95%),
+    rgb(255 196 80 / 60%) 45%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dragon[data-awake='true'] .flash {
+  animation: flash 760ms 380ms ease-out;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.touch {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: none;
+  cursor: pointer;
+}

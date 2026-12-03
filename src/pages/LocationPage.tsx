@@ -29,6 +29,9 @@ export default function LocationPage() {
             if (activity.kind === 'matching-pairs') {
               navigate(routes.matchingPairs(locationId, activity.id), { viewTransition: true })
             }
+            if (activity.kind === 'sarmak-awakening') {
+              navigate(routes.sarmakAwakening(locationId, activity.id), { viewTransition: true })
+            }
           }}
         />
       ) : null}

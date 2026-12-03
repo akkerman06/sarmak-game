@@ -12,6 +12,7 @@ import type {
   MapNode,
   Player,
   RegionMap,
+  SarmakAwakeningRound,
   WordPair,
 } from '../schemas'
 
@@ -87,7 +88,14 @@ export const demoLocations: Record<string, GameLocation> = {
     id: 'malgobek',
     title: 'Малгобек',
     activities: [
-      activity('awakening', 'sarmak-awakening', 'Игра «Пробуждение саьрмака»', 368, 288),
+      activity(
+        'awakening',
+        'sarmak-awakening',
+        'Игра «Пробуждение саьрмака»',
+        368,
+        288,
+        'available',
+      ),
       activity('flight', 'sarmak-flight', 'Игра «Полёт на саьрмаке»', 230, 465),
       activity('pairs', 'matching-pairs', 'Игра «Совпадающие пары»', 271, 673, 'available'),
       activity('legend', 'legend', 'Легенда о Боткъий Ширткъа', 447, 812),
@@ -168,4 +176,33 @@ function entry(
     isFavorite,
     examples: examples.map((text, index) => ({ id: `${id}-${index + 1}`, text })),
   }
+}
+
+/**
+ * Содержимое «Пробуждения саьрмака». Слова, предложения и цвета взяты
+ * из макета игры (шаги 2–13), пары цветов расставлены по смыслу слов.
+ */
+export const demoAwakening: Omit<SarmakAwakeningRound, 'roundId' | 'activityId'> = {
+  words: [
+    { id: 'word-march', native: 'муткъал', translation: 'март' },
+    { id: 'word-april', native: 'тушоли бутт', translation: 'апрель' },
+    { id: 'word-may', native: 'бекарга бутт', translation: 'май' },
+  ],
+  sentences: [
+    { id: 'sentence-trip', text: 'Шинарча дийнахьа тхо лоам экскурсе дахадар.' },
+    { id: 'sentence-monday', text: 'Тахан оршот да, из миха ди лоархӀаш да.' },
+    { id: 'sentence-friday', text: 'ПӀаьраска дийнахьа маьждиге бахар барайтта саг.' },
+  ],
+  spotlight: {
+    word: { id: 'word-monday', native: 'оршот', translation: 'понедельник' },
+    sentence: { id: 'spotlight-monday', text: 'Тахан оршот да, из миха ди лоархӀаш да.' },
+  },
+  pairs: [
+    pair('green', 'зелёный', 'баьццара'),
+    pair('violet', 'фиолетовый', 'шаькъа бос'),
+    pair('white', 'белый', 'кӀай'),
+    pair('yellow', 'жёлтый', 'моажа'),
+    pair('orange', 'оранжевый', 'ӀажагӀа'),
+    pair('red', 'красный', 'цӀе'),
+  ],
 }

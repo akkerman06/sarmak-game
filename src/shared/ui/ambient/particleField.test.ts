@@ -46,4 +46,18 @@ describe('ParticleField', () => {
     for (let frame = 0; frame < 120; frame += 1) field.update(1 / 30)
     expect(field.particles).toHaveLength(0)
   })
+
+  it('пускает пламя в заданную сторону, оно поднимается и гаснет', () => {
+    const field = new ParticleField([], createSeededRng(7))
+    field.burst(100, 100, { kind: 'flame', count: 12, direction: -Math.PI / 2, spread: 0.4 })
+
+    expect(field.particles).toHaveLength(12)
+    expect(field.particles.every((particle) => particle.vy < 0)).toBe(true)
+
+    field.update(0.2)
+    expect(field.particles.every((particle) => particle.y < 100)).toBe(true)
+
+    for (let step = 0; step < 40; step += 1) field.update(0.05)
+    expect(field.particles).toHaveLength(0)
+  })
 })

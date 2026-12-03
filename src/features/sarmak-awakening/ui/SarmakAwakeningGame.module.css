@@ -1,0 +1,103 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  animation: stage-in 520ms var(--easing) backwards;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+/* Счётчик разбуженных саьрмаков справа под шапкой. */
+.counter {
+  position: absolute;
+  top: 112px;
+  left: 1262px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 18px 0 10px;
+  border: 1px solid rgb(157 128 52 / 80%);
+  border-radius: 24px;
+  background: rgb(11 13 17 / 82%);
+  font-family: var(--font-number);
+  font-size: 20px;
+  color: var(--color-text-primary);
+  animation: counter-in 600ms 500ms var(--easing) backwards;
+}
+
+.counter img {
+  width: 34px;
+  height: 34px;
+  animation: flame 1.4s ease-in-out infinite alternate;
+  transform-origin: 50% 90%;
+}
+
+.count {
+  display: inline-block;
+  min-width: 12px;
+  font-weight: 700;
+  color: var(--color-text-level);
+  animation: count-bump 560ms var(--easing);
+}
+
+@keyframes counter-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+@keyframes flame {
+  from {
+    transform: scale(0.94, 0.92) rotate(-3deg);
+  }
+
+  to {
+    transform: scale(1.06, 1.1) rotate(3deg);
+  }
+}
+
+@keyframes count-bump {
+  0% {
+    transform: scale(2.2);
+    color: #fff;
+  }
+}
+
+/* «Персонаж» из шага 17: 496×513 в точке 944,488. */
+.hero {
+  position: absolute;
+  top: 488px;
+  left: 944px;
+  z-index: 2;
+  width: 496px;
+  height: 513px;
+  pointer-events: none;
+  animation:
+    hero-in 900ms 700ms var(--easing) backwards,
+    hero-float 4.2s 1600ms ease-in-out infinite alternate;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateX(140px);
+  }
+}
+
+@keyframes hero-float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-10px);
+  }
+}

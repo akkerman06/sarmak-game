@@ -1,0 +1,171 @@
+/* Кнопка 60×60 из макета. В растре вокруг диска тень, слой растра 68,5 px. */
+.slot {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+}
+
+.button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--easing);
+}
+
+.button img {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 68.5px;
+  height: 68.5px;
+  max-width: none;
+  transition: filter var(--duration-fast) var(--easing);
+}
+
+.button:hover {
+  transform: scale(1.1);
+}
+
+.button:hover img {
+  filter: brightness(1.2) drop-shadow(0 0 10px rgb(246 221 143 / 70%));
+}
+
+.button:active {
+  transform: scale(0.93);
+}
+
+.button[data-busy] {
+  transform: scale(1.08);
+}
+
+.activity {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Прослушивание: от кнопки расходятся звуковые волны. */
+[data-action='listen'] .activity i {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid rgb(148 209 110 / 90%);
+  border-radius: 50%;
+  animation: wave 1100ms ease-out infinite;
+}
+
+[data-action='listen'] .activity i:nth-child(2) {
+  animation-delay: 280ms;
+}
+
+[data-action='listen'] .activity i:nth-child(3) {
+  animation-delay: 560ms;
+}
+
+[data-action='listen'] .activity i:nth-child(n + 4) {
+  display: none;
+}
+
+@keyframes wave {
+  from {
+    opacity: 0.95;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+/* Запись: красное кольцо пульсирует, над кнопкой скачут столбики громкости. */
+[data-action='speak'] .button[data-busy] {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px rgb(226 72 72 / 95%),
+    0 0 22px rgb(226 72 72 / 80%);
+  animation: record 700ms ease-in-out infinite alternate;
+}
+
+@keyframes record {
+  to {
+    box-shadow:
+      0 0 0 6px rgb(226 72 72 / 55%),
+      0 0 34px rgb(226 72 72 / 95%);
+  }
+}
+
+[data-action='speak'] .activity {
+  top: -34px;
+  bottom: auto;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+  height: 28px;
+}
+
+[data-action='speak'] .activity i {
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(#ff9a7a, #e24848);
+  transform-origin: 50% 100%;
+  animation: level 420ms ease-in-out infinite alternate;
+}
+
+[data-action='speak'] .activity i:nth-child(1) {
+  animation-duration: 330ms;
+}
+
+[data-action='speak'] .activity i:nth-child(2) {
+  animation-duration: 510ms;
+  animation-delay: -120ms;
+}
+
+[data-action='speak'] .activity i:nth-child(4) {
+  animation-duration: 370ms;
+  animation-delay: -200ms;
+}
+
+[data-action='speak'] .activity i:nth-child(5) {
+  animation-duration: 460ms;
+  animation-delay: -60ms;
+}
+
+@keyframes level {
+  from {
+    transform: scaleY(0.2);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Галочка выполненного действия встаёт у левого нижнего края кнопки. */
+.check {
+  position: absolute;
+  top: 43px;
+  left: -7px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 70%));
+  animation: check-in 460ms var(--easing);
+  pointer-events: none;
+}
+
+@keyframes check-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.5) rotate(8deg);
+  }
+}

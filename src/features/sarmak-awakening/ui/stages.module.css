@@ -1,0 +1,240 @@
+/* Подсказка этапа под заголовком. В макете её нет, добавлена для ясности цели. */
+.hint {
+  position: absolute;
+  top: 192px;
+  left: 50%;
+  margin: 0;
+  padding: 6px 22px 8px;
+  border: 1px solid rgb(157 128 52 / 70%);
+  border-radius: 20px;
+  background: rgb(11 13 17 / 72%);
+  font-family: var(--font-label);
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+  color: var(--color-text-level);
+  transform: translateX(-50%);
+  animation: hint-in 620ms 500ms var(--easing) backwards;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+}
+
+/* «Плашка» предложения из макета: #0B0D11 95% при прозрачности слоя 80%. */
+.panel {
+  position: absolute;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background: rgb(11 13 17 / 76%);
+  animation: panel-in 640ms calc(var(--index) * 120ms + 220ms) var(--easing) backwards;
+  transition:
+    border-color 500ms var(--easing),
+    box-shadow 500ms var(--easing);
+}
+
+.panel[data-done] {
+  border-color: rgb(246 221 143 / 65%);
+  box-shadow:
+    0 0 26px rgb(246 221 143 / 22%),
+    inset 0 0 30px rgb(246 221 143 / 8%);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+
+.sentence {
+  position: absolute;
+  top: 31px;
+  left: 28px;
+  right: 110px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-title);
+  line-height: 63px;
+  color: var(--color-text-primary);
+}
+
+.quote .sentence {
+  top: 98px;
+  left: 81px;
+  right: 20px;
+}
+
+.term {
+  display: inline-block;
+  border-bottom: 3px dotted rgb(150 133 116 / 85%);
+  line-height: 52px;
+  transition:
+    color var(--duration-fast) var(--easing),
+    transform var(--duration-fast) var(--easing),
+    border-color var(--duration-fast) var(--easing);
+}
+
+.term:hover {
+  border-bottom-color: #f6dd8f;
+  color: #f6dd8f;
+  transform: translateY(-3px);
+}
+
+/* Поле с парами: «Плашка» 1094×703 в точке 173,188 (95% при прозрачности 56%). */
+.board {
+  position: absolute;
+  top: 188px;
+  left: 173px;
+  width: 1094px;
+  height: 703px;
+  border-radius: 22px;
+  background: rgb(11 13 17 / 53%);
+  animation: board-in 640ms 200ms var(--easing) backwards;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Плашки заданы в координатах кадра, поэтому сдвигаются на начало поля. */
+.plate {
+  position: absolute;
+  width: 424px;
+  height: 96px;
+  margin: -188px 0 0 -173px;
+  padding: 0 0 6px;
+  border: 0;
+  background: url('@/shared/assets/games/sarmak-awakening/plate@2x.png') center / 100% 100%
+    no-repeat;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-title);
+  line-height: 1;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  animation: plate-in 520ms calc(var(--index) * 45ms + 380ms) var(--easing) backwards;
+  transition:
+    transform var(--duration-fast) var(--easing),
+    filter var(--duration-base) var(--easing),
+    color var(--duration-base) var(--easing);
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.9);
+  }
+}
+
+/* Рамка выбора из макета: 432×104, обводка 4 px, радиус 24. */
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 4px solid var(--color-border-selected);
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing);
+  pointer-events: none;
+}
+
+.plate:hover:not(:disabled) {
+  filter: brightness(1.35);
+  transform: translateY(-3px);
+}
+
+.plate[data-state='selected'] {
+  transform: scale(1.03);
+}
+
+.plate[data-state='selected']::after {
+  opacity: 1;
+  box-shadow: 0 0 18px rgb(29 156 249 / 70%);
+}
+
+.plate[data-state='wrong'] {
+  animation: refuse 480ms var(--easing);
+}
+
+.plate[data-state='wrong']::after {
+  border-color: var(--color-state-error);
+  box-shadow: 0 0 20px rgb(174 56 56 / 85%);
+  opacity: 1;
+}
+
+@keyframes refuse {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-12px);
+  }
+
+  40% {
+    transform: translateX(12px);
+  }
+
+  60% {
+    transform: translateX(-8px);
+  }
+
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* Найденная пара вспыхивает золотом и гаснет, как в макете. */
+.plate[data-state='matched'] {
+  color: rgb(245 234 210 / 32%);
+  cursor: default;
+  animation: found 700ms var(--easing);
+}
+
+@keyframes found {
+  0% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  35% {
+    filter: brightness(2.2) drop-shadow(0 0 16px rgb(246 221 143 / 90%));
+    transform: scale(1.06);
+  }
+
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+/* «Кнопка · Отправить ответы»: 569×68 в точке 443,904. */
+.submit {
+  position: absolute;
+  top: 904px;
+  left: 443px;
+  width: 569px;
+  animation: submit-in 620ms var(--easing) backwards;
+}
+
+.submit > button {
+  width: 100%;
+}
+
+@keyframes submit-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+  }
+
+  70% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}

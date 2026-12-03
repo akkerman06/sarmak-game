@@ -9,6 +9,7 @@ import {
   playerSchema,
   regionMapSchema,
   roundResultSchema,
+  sarmakAwakeningRoundSchema,
 } from '../schemas'
 
 export interface HttpClientOptions {
@@ -102,6 +103,16 @@ export function createHttpClient(options: HttpClientOptions): ApiClient {
         roundResultSchema,
         stats,
       ),
+    startSarmakAwakening: (activityId) =>
+      request('POST', '/games/sarmak-awakening/rounds', sarmakAwakeningRoundSchema, { activityId }),
+    completeSarmakAwakening: (roundId, stats) =>
+      request(
+        'POST',
+        `/games/sarmak-awakening/rounds/${encodeURIComponent(roundId)}/complete`,
+        roundResultSchema,
+        stats,
+      ),
+
     claimRoundRewards: (roundId) =>
       request('POST', `/rounds/${encodeURIComponent(roundId)}/claim`, playerSchema),
 

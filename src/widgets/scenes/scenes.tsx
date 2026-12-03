@@ -1,4 +1,7 @@
 import type { CSSProperties } from 'react'
+import awakeningAvif1x from '@/shared/assets/games/sarmak-awakening/background@1x.avif'
+import awakeningFallback from '@/shared/assets/games/sarmak-awakening/background@1x.webp'
+import awakeningAvif2x from '@/shared/assets/games/sarmak-awakening/background@2x.avif'
 import dictionaryAvif1x from '@/shared/assets/screens/dictionary/background@1x.avif'
 import dictionaryFallback from '@/shared/assets/screens/dictionary/background@1x.webp'
 import dictionaryAvif2x from '@/shared/assets/screens/dictionary/background@2x.avif'
@@ -309,6 +312,70 @@ export const dictionaryScene: SceneConfig = {
             }
           />
         ))}
+      </>
+    )
+  },
+}
+
+/** Горная долина с башнями в «Пробуждении саьрмака»: солнце, лучи, тени облаков, пыльца. */
+export const awakeningScene: SceneConfig = {
+  background: {
+    avif1x: awakeningAvif1x,
+    avif2x: awakeningAvif2x,
+    fallback: awakeningFallback,
+    width: 1440,
+  },
+  depth: 10,
+  particles: [
+    {
+      kind: 'mote',
+      count: 38,
+      area: { x: 0, y: 120, width: 1440, height: 900 },
+      color: '255, 240, 170',
+      size: [2, 5],
+      speed: [3, 9],
+      drift: [7, -5],
+    },
+    {
+      kind: 'firefly',
+      count: 10,
+      area: { x: 0, y: 700, width: 1440, height: 320 },
+      color: FIREFLY,
+      size: [4, 7],
+      speed: [4, 10],
+    },
+  ],
+  Decor: function AwakeningDecor() {
+    return (
+      <>
+        <div
+          className={styles.glow}
+          style={{
+            ...place(-220, -200, 900, 700, { '--period': '8s', '--low': '0.3', '--high': '0.7' }),
+            background: 'radial-gradient(closest-side, rgb(255 236 170 / 60%), transparent)',
+          }}
+        />
+        <div
+          className={styles.shaft}
+          style={place(160, -160, 210, 1150, {
+            '--period': '11s',
+            '--from': '-33deg',
+            '--to': '-28deg',
+          })}
+        />
+        <div
+          className={styles.shaft}
+          style={place(470, -160, 150, 1150, {
+            '--period': '15s',
+            '--from': '-35deg',
+            '--to': '-30deg',
+          })}
+        />
+        <div className={styles.cloud} style={place(-300, 180, 620, 300, { '--period': '70s' })} />
+        <div
+          className={styles.cloud}
+          style={place(-300, 420, 760, 340, { '--period': '95s', '--delay': '-40s' })}
+        />
       </>
     )
   },

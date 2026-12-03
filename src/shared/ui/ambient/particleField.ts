@@ -5,7 +5,8 @@
  */
 import type { Rng } from '@/shared/lib'
 
-export type ParticleKind = 'firefly' | 'star' | 'mote' | 'spark'
+/** Фоновые частицы живут всегда, вспышки (искры, пламя, дым) гаснут сами. */
+export type ParticleKind = 'firefly' | 'star' | 'mote' | 'spark' | 'flame' | 'smoke'
 
 export interface ParticleLayer {
   kind: ParticleKind
@@ -47,6 +48,12 @@ export interface BurstOptions {
   color?: string
   /** Начальная скорость разлёта, пикселей в секунду. */
   power?: number
+  /** Искры падают, пламя и дым поднимаются. По умолчанию искры. */
+  kind?: 'spark' | 'flame' | 'smoke'
+  /** Направление выброса в радианах (0 вправо, −π/2 вверх). Без него разлёт во все стороны. */
+  direction?: number
+  /** Ширина конуса выброса в радианах, когда задано направление. */
+  spread?: number
 }
 
 const between = (rng: Rng, [min, max]: [number, number]) => min + rng() * (max - min)
@@ -85,20 +92,29 @@ export class ParticleField {
 
   /** Вспышка искр из точки: совпавшая пара, награда, завершение игры. */
   burst(x: number, y: number, options: BurstOptions = {}): void {
-    const { count = 18, color = '255, 214, 110', power = 220 } = options
+    const {
+      count = 18,
+      color = '255, 214, 110',
+      power = 220,
+      kind = 'spark',
+      direction,
+      spread = 0.7,
+    } = options
     const { rng } = this
     for (let i = 0; i < count; i += 1) {
-      const angle = rng() * Math.PI * 2
+      const angle =
+        direction === undefined ? rng() * Math.PI * 2 : direction + (rng() - 0.5) * spread
       const speed = power * (0.35 + rng() * 0.65)
       const life = 0.7 + rng() * 0.7
       this.particles.push({
-        kind: 'spark',
+        kind,
         color,
         x,
         y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - power * 0.25,
-        size: 5 + rng() * 9,
+        // Ненаправленные искры слегка подбрасывает вверх, как от удара.
+        vy: Math.sin(angle) * speed - (direction === undefined ? power * 0.25 : 0),
+        size: kind === 'spark' ? 5 + rng() * 9 : 12 + rng() * 16,
         alpha: 1,
         phase: 0,
         pulse: 0,
@@ -126,6 +142,23 @@ export class ParticleField {
         p.x += p.vx * dt
         p.y += p.vy * dt
         p.alpha = Math.min(1, (p.life / p.maxLife) * 1.6)
+        continue
+      }
+
+      if (p.kind === 'flame' || p.kind === 'smoke') {
+        p.life -= dt
+        if (p.life <= 0) {
+          this.particles.splice(i, 1)
+          continue
+        }
+        // Горячий воздух тянет вверх: пламя сжимается, дым расползается.
+        const smoke = p.kind === 'smoke'
+        p.vx *= 1 - 2.2 * dt
+        p.vy = p.vy * (1 - 2.2 * dt) - (smoke ? 70 : 190) * dt
+        p.x += p.vx * dt
+        p.y += p.vy * dt
+        p.size *= smoke ? 1 + 0.7 * dt : 1 - 0.9 * dt
+        p.alpha = Math.min(1, (p.life / p.maxLife) * 1.8) * (smoke ? 0.3 : 1)
         continue
       }
 

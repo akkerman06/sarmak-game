@@ -125,6 +125,37 @@ export const matchingPairsRoundSchema = z.object({
   columns: z.number().int().positive(),
 })
 
+export const studyWordSchema = z.object({
+  id: z.string(),
+  /** Слово на ингушском. */
+  native: z.string(),
+  /** Перевод на русский. */
+  translation: z.string(),
+})
+
+export const studySentenceSchema = z.object({
+  id: z.string(),
+  /** Предложение на ингушском. */
+  text: z.string(),
+})
+
+/**
+ * Раунд «Пробуждения саьрмака»: четыре этапа подряд. Идентификаторы слов
+ * и предложений уникальны в пределах раунда.
+ */
+export const sarmakAwakeningRoundSchema = z.object({
+  roundId: z.string(),
+  activityId: z.string(),
+  /** Слова, которые игрок слушает и произносит. Каждое будит своего саьрмака. */
+  words: z.array(studyWordSchema).min(1).max(3),
+  /** Предложения для прослушивания. */
+  sentences: z.array(studySentenceSchema).min(1).max(3),
+  /** Слово с примером употребления. */
+  spotlight: z.object({ word: studyWordSchema, sentence: studySentenceSchema }),
+  /** Пары для сопоставления слова и перевода. */
+  pairs: z.array(wordPairSchema).min(1).max(6),
+})
+
 export const roundStatsSchema = z.object({
   durationMs: z.number().int().nonnegative(),
   moves: z.number().int().nonnegative(),
@@ -160,6 +191,9 @@ export type DictionaryExample = z.infer<typeof dictionaryExampleSchema>
 export type DictionaryEntry = z.infer<typeof dictionaryEntrySchema>
 export type Dictionary = z.infer<typeof dictionarySchema>
 export type MatchingPairsRound = z.infer<typeof matchingPairsRoundSchema>
+export type StudyWord = z.infer<typeof studyWordSchema>
+export type StudySentence = z.infer<typeof studySentenceSchema>
+export type SarmakAwakeningRound = z.infer<typeof sarmakAwakeningRoundSchema>
 export type RoundStats = z.infer<typeof roundStatsSchema>
 export type Rewards = z.infer<typeof rewardsSchema>
 export type RoundResult = z.infer<typeof roundResultSchema>

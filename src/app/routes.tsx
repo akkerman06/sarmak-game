@@ -25,6 +25,10 @@ export const appRoutes: RouteObject[] = [
           { path: routePatterns.dictionary, lazy: page(() => import('@/pages/DictionaryPage')) },
           { path: routePatterns.location, lazy: page(() => import('@/pages/LocationPage')) },
           {
+            path: routePatterns.sarmakAwakening,
+            lazy: page(() => import('@/pages/SarmakAwakeningPage')),
+          },
+          {
             path: routePatterns.matchingPairs,
             lazy: page(() => import('@/pages/MatchingPairsPage')),
           },

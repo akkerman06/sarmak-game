@@ -1,0 +1,97 @@
+/* Карточка слова из макета: 418×386, резная рамка одним растром. */
+.card {
+  position: absolute;
+  width: 418px;
+  height: 386px;
+  animation: card-in 760ms calc(var(--index) * 130ms + 250ms) var(--easing) backwards;
+}
+
+@keyframes card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(120px) scale(0.9);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.01);
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0 -0.5px -0.5px 0;
+  background: url('@/shared/assets/games/sarmak-awakening/card@2x.png') center / 100% 100% no-repeat;
+  transition: filter 600ms var(--easing);
+}
+
+/* Карточка разбуженного саьрмака теплеет и светится по краю. */
+.card[data-awake] .panel {
+  filter: drop-shadow(0 0 16px rgb(255 190 90 / 55%)) brightness(1.12);
+}
+
+.rule {
+  position: absolute;
+  top: 151px;
+  height: 1px;
+  background: rgb(157 128 52 / 75%);
+}
+
+.star {
+  position: absolute;
+  top: 130px;
+  left: 333px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--easing);
+}
+
+.star img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  animation: star-pop 480ms var(--easing);
+}
+
+.star[aria-pressed='true'] img {
+  filter: drop-shadow(0 0 8px rgb(246 196 78 / 80%));
+}
+
+.star:hover {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0.3) rotate(-60deg);
+  }
+
+  60% {
+    transform: scale(1.4) rotate(10deg);
+  }
+}
+
+.word {
+  position: absolute;
+  top: 198px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-splash);
+  line-height: 76.5px;
+  text-align: center;
+  color: var(--color-text-primary);
+  text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+}
+
+.word span {
+  display: block;
+  white-space: nowrap;
+}

@@ -75,7 +75,7 @@ export function AmbientProvider({ layers, children }: AmbientProviderProps) {
         if (particle.alpha <= 0.01) continue
         const diameter = particle.size * 2
         // Искры вспышек летят поверх интерфейса, остальное живёт за ним.
-        const target = particle.kind === 'spark' ? frontContext : context
+        const target = Number.isFinite(particle.life) ? frontContext : context
         target.globalAlpha = particle.alpha
         target.drawImage(
           spriteFor(particle.color),

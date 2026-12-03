@@ -1,10 +1,10 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getAccessToken, useSessionStore } from '@/entities/session'
 import { createMockClient } from '@/shared/api/mock/mockClient'
-import { demoWordPairs } from '@/shared/api/mock/fixtures'
+import { demoAwakening, demoWordPairs } from '@/shared/api/mock/fixtures'
 import { AppProviders } from './AppProviders'
 import { createQueryClient } from './queryClient'
 import { appRoutes } from './routes'
@@ -96,5 +96,63 @@ describe('сквозной сценарий демо', () => {
 
     await user.click(screen.getByRole('button', { name: 'Назад' }))
     expect(await screen.findByRole('button', { name: 'Малгобек, открыто' })).toBeInTheDocument()
+  })
+
+  it('проводит игрока через «Пробуждение саьрмака» до наград', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+    const click = (name: string | RegExp) => user.click(screen.getByRole('button', { name }))
+
+    await user.type(await screen.findByLabelText('Электронная почта'), 'player@example.com')
+    await user.type(screen.getByLabelText('Пароль'), 'secret-password')
+    await click('Войти')
+    await user.click(await screen.findByRole('button', { name: 'Малгобек, открыто' }))
+    const games = await screen.findAllByRole('button', { name: 'Игра «Пробуждение саьрмака»' })
+    await user.click(games[0]!)
+
+    // Этап слов: каждое слово нужно прослушать и произнести.
+    await screen.findByRole('article', { name: 'март, муткъал' })
+    expect(screen.getAllByRole('button', { name: /спит$/ })).toHaveLength(3)
+    expect(screen.getByRole('button', { name: /^Дальше/ })).toBeDisabled()
+    for (const word of demoAwakening.words) {
+      await click(`Послушать: ${word.translation}, ${word.native}`)
+      await click(`Произнести: ${word.translation}, ${word.native}`)
+    }
+    expect(screen.getAllByRole('button', { name: /проснулся/ })).toHaveLength(3)
+    expect(screen.getByLabelText('Разбужено саьрмаков: 3 из 6')).toBeInTheDocument()
+    await click('Дальше')
+
+    // Этап предложений.
+    for (const sentence of demoAwakening.sentences) await click(`Послушать: ${sentence.text}`)
+    expect(screen.getByRole('button', { name: /Зелёный саьрмак проснулся/ })).toBeInTheDocument()
+    await click('Дальше')
+
+    // Слово с примером.
+    const { word, sentence } = demoAwakening.spotlight
+    await click(`Послушать: ${word.translation}, ${word.native}`)
+    await click(`Произнести: ${word.translation}, ${word.native}`)
+    await click(`Послушать: ${sentence.text}`)
+    await click('Дальше')
+
+    // Пары: сначала ошибка, потом все верные.
+    const board = screen.getByRole('group', { name: 'Слова и переводы' })
+    const plate = (text: string) => within(board).getByRole('button', { name: text })
+    await user.click(plate('баьццара'))
+    await user.click(plate('красный'))
+    expect(plate('красный')).toHaveAttribute('data-state', 'wrong')
+    await waitFor(() => expect(plate('красный')).toHaveAttribute('data-state', 'idle'), {
+      timeout: 2000,
+    })
+    for (const pair of demoAwakening.pairs) {
+      await user.click(plate(pair.sides[1].text))
+      await user.click(plate(pair.sides[0].text))
+    }
+    expect(screen.getByRole('button', { name: /Бурый саьрмак проснулся/ })).toBeInTheDocument()
+    await click('Отправить ответы')
+
+    expect(await screen.findByRole('heading', { name: 'Игра завершена' })).toBeInTheDocument()
+    await click('Забрать')
+    const gems = await screen.findByRole('group', { name: 'Кристаллы: 453' })
+    expect(gems).toBeInTheDocument()
   })
 })
