@@ -65,7 +65,7 @@ export function StudyCard({
       <div className={styles.panel} />
       <Dragon
         kind={dragon}
-        awake={heard && spoken}
+        mood={heard && spoken ? 'awake' : heard || spoken ? 'peeking' : 'asleep'}
         x={205}
         y={0}
         breath={breath}

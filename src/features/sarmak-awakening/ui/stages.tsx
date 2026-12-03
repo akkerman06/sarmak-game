@@ -79,7 +79,7 @@ export function SentencesStage({ round, state, dispatch }: StageProps) {
 
   return (
     <>
-      <Hint>Послушай все предложения, и саьрмак проснётся</Hint>
+      <Hint>Саьрмак слушает вместе с тобой. Послушай все предложения</Hint>
       {round.sentences.map((sentence, index) => (
         <section
           key={sentence.id}
@@ -108,13 +108,14 @@ export function SentencesStage({ round, state, dispatch }: StageProps) {
       ))}
       <Dragon
         kind="green"
-        awake={heardCount === round.sentences.length}
+        mood="awake"
         x={1162}
         y={918}
         awakeScale={0.5}
         awakeShift={[0, 28]}
         breath="left"
         cheers={heardCount}
+        celebrations={Number(heardCount === round.sentences.length)}
         name="Зелёный саьрмак"
       />
     </>
@@ -232,7 +233,7 @@ export function PairsStage({ round, state, dispatch }: StageProps) {
       ) : null}
       <Dragon
         kind="brown"
-        awake={allMatched}
+        mood={allMatched ? 'awake' : 'peeking'}
         x={1218}
         y={884}
         awakeScale={0.6}
@@ -240,6 +241,7 @@ export function PairsStage({ round, state, dispatch }: StageProps) {
         breath="left"
         cheers={state.matchedPairIds.length}
         refusals={state.mistakes}
+        celebrations={Number(allMatched)}
         name="Бурый саьрмак"
       />
     </>

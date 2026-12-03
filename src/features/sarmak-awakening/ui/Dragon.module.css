@@ -238,7 +238,10 @@
 
 /* Саьрмак тянется за указателем и покачивает головой. */
 .dragon[data-awake='true'] .lean {
-  transform: rotate(calc(var(--parallax-x, 0) * 4deg)) translateX(calc(var(--parallax-x, 0) * 8px));
+  transform: rotate(calc(var(--look-x, 0) * 5deg))
+    translate(calc(var(--look-x, 0) * 9px), calc(var(--look-y, 0) * 4px))
+    scale(calc(1 + var(--near, 0) * 0.045));
+  transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
   animation: sway 5.6s ease-in-out infinite;
 }
 
@@ -253,10 +256,35 @@
   }
 }
 
-/* Веки: большую часть времени открыты, раз в несколько секунд смыкаются. */
-.lid {
+/*
+ * Глаз: белок закрашен поверх растра, радужка со зрачком вырезана из того же
+ * растра и ездит внутри глаза за взглядом, сверху лежит веко для моргания.
+ */
+.eye {
   position: absolute;
   border-radius: 50%;
+  overflow: hidden;
+}
+
+.sclera,
+.lid {
+  position: absolute;
+  inset: 0;
+}
+
+.iris {
+  position: absolute;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  transform: translate(
+    calc(var(--look-x, 0) * var(--travel-x) * 1px),
+    calc(var(--look-y, 0) * var(--travel-y) * 1px)
+  );
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Веко: большую часть времени открыто, раз в несколько секунд смыкается. */
+.lid {
   background-image: linear-gradient(rgb(255 255 255 / 8%), rgb(0 0 0 / 30%));
   box-shadow: inset 0 -3px 0 rgb(0 0 0 / 55%);
   transform: scaleY(0);
@@ -278,6 +306,85 @@
   98%,
   100% {
     transform: scaleY(0);
+  }
+}
+
+/*
+ * Полусон: на морде спящего приоткрывается один глаз и следит за указателем.
+ * Глаз взят у проснувшегося саьрмака и уменьшен, щель века раскрывается плавно.
+ */
+.peek {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1.5px rgb(22 14 10 / 92%),
+    0 0 10px rgb(255 190 90 / 55%);
+  transform: scaleY(0);
+  transition: transform 520ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.peekEye {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.peekEye .eye {
+  overflow: visible;
+}
+
+.dragon[data-mood='peeking'] .peek {
+  transform: scaleY(1);
+  animation: drowsy 5.2s 1.4s ease-in-out infinite;
+}
+
+/* Сонный глаз время от времени медленно прикрывается. */
+@keyframes drowsy {
+  0%,
+  78%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  86%,
+  90% {
+    transform: scaleY(0.12);
+  }
+}
+
+.dragon[data-mood='peeking'] .snore {
+  display: none;
+}
+
+/* Голова чуть приподнята: саьрмак уже слушает. */
+.dragon[data-mood='peeking'] [data-pose='asleep'] {
+  transform: translateY(-4px) rotate(-1.2deg);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Сердечки от поглаживания всплывают над головой. */
+.heart {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  animation: heart 1100ms ease-out forwards;
+}
+
+@keyframes heart {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.3);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-110px) scale(0.9) rotate(14deg);
   }
 }
 
