@@ -1,0 +1,180 @@
+.life {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+ * Саьрмак в полёте. Путь задан опорными точками, вблизи он крупнее. Тень
+ * повторяет путь ниже по карте, поэтому видно, что он летит высоко над землёй.
+ */
+.flyer,
+.shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.flyer img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 45%));
+  transform-origin: 50% 40%;
+  animation: flap 520ms ease-in-out infinite alternate;
+}
+
+/* Взмах крыльев: растр сжимается по ширине и чуть подпрыгивает. */
+@keyframes flap {
+  from {
+    transform: scale(1.06, 0.97) translateY(3px);
+  }
+
+  to {
+    transform: scale(0.74, 1.04) translateY(-5px);
+  }
+}
+
+.shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 55%), transparent);
+  filter: blur(6px);
+}
+
+.near {
+  width: 118px;
+  height: 146px;
+  animation: flight-near 34s linear infinite;
+}
+
+.shadow.near {
+  width: 130px;
+  height: 46px;
+  margin: 210px 0 0 40px;
+  animation-name: flight-near;
+}
+
+.far {
+  width: 54px;
+  height: 76px;
+  opacity: 0.92;
+  animation: flight-far 52s -18s linear infinite;
+}
+
+.shadow.far {
+  width: 60px;
+  height: 22px;
+  margin: 110px 0 0 20px;
+  animation-name: flight-far;
+}
+
+/* Зелёный саьрмак летит снизу слева к хребту, делает дугу и уходит за край. */
+@keyframes flight-near {
+  0% {
+    opacity: 0;
+    transform: translate3d(-180px, 780px, 0) scale(0.7);
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  22% {
+    transform: translate3d(330px, 560px, 0) scale(0.95);
+  }
+
+  40% {
+    transform: translate3d(700px, 330px, 0) scale(1.1);
+  }
+
+  55% {
+    transform: translate3d(960px, 380px, 0) scale(0.95);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(1250px, 190px, 0) scale(0.75);
+  }
+
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate3d(1560px, 60px, 0) scale(0.55);
+  }
+}
+
+/* Тёмный саьрмак кружит вдалеке над горами справа налево. */
+@keyframes flight-far {
+  0% {
+    opacity: 0;
+    transform: translate3d(1500px, 150px, 0);
+  }
+
+  5% {
+    opacity: 0.92;
+  }
+
+  30% {
+    transform: translate3d(1080px, 90px, 0);
+  }
+
+  55% {
+    transform: translate3d(700px, 170px, 0);
+  }
+
+  80% {
+    opacity: 0.92;
+    transform: translate3d(360px, 70px, 0);
+  }
+
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate3d(180px, 20px, 0);
+  }
+}
+
+/* Облако из нескольких мягких пятен плывёт над картой слева направо. */
+.cloud {
+  position: absolute;
+  left: -560px;
+  height: 170px;
+  background:
+    radial-gradient(closest-side at 30% 62%, rgb(255 255 255 / 55%), transparent),
+    radial-gradient(closest-side at 58% 42%, rgb(255 255 255 / 62%), transparent),
+    radial-gradient(closest-side at 78% 66%, rgb(255 255 255 / 45%), transparent);
+  filter: blur(7px);
+  opacity: 0.55;
+  animation: drift var(--period, 110s) var(--delay, 0s) linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(2100px, -30px, 0);
+  }
+}
+
+/* Туман неразведанных земель медленно клубится и то густеет, то редеет. */
+.fog {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(196 208 222 / 46%), rgb(196 208 222 / 0%));
+  filter: blur(22px);
+  animation: swirl var(--period, 18s) ease-in-out infinite alternate;
+}
+
+@keyframes swirl {
+  from {
+    opacity: 0.45;
+    transform: translate3d(-30px, 10px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 0.95;
+    transform: translate3d(36px, -14px, 0) scale(1.08);
+  }
+}

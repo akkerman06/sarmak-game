@@ -1,3 +1,4 @@
+export { MapLife } from './MapLife'
 export { MapScenery } from './MapScenery'
 export { MapSidebar } from './MapSidebar'
 export { MAP_NODES_IMAGE } from './nodesImage'

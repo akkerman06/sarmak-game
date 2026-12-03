@@ -56,7 +56,7 @@
   color: var(--color-text-level);
 }
 
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 900px) {
   .rotate {
     display: flex;
   }

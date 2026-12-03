@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import { MapScenery, MapSidebar, RegionMapView, useRegionMap } from '@/features/map'
+import { MapLife, MapScenery, MapSidebar, RegionMapView, useRegionMap } from '@/features/map'
 import { routes } from '@/shared/config/routes'
 import { Button, ScreenMessage, useWarmUp } from '@/shared/ui'
 import { dictionaryScene, locationScene, mapScene } from '@/widgets/scenes'
@@ -27,6 +27,7 @@ export default function MapPage() {
           onOpenNode={(node) => navigate(routes.location(node.id), { viewTransition: true })}
         />
       ) : null}
+      <MapLife />
       <MapSidebar onOpenDictionary={() => navigate(routes.dictionary, { viewTransition: true })} />
       <MapScenery />
     </GameLayout>

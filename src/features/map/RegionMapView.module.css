@@ -74,3 +74,114 @@
     box-shadow: 0 0 34px 10px rgb(246 221 143 / 55%);
   }
 }
+
+/* Маяк открытой точки: столб света уходит в небо, кольца расходятся по земле. */
+.beacon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.beacon::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: -17px;
+  width: 34px;
+  height: 250px;
+  background: linear-gradient(0deg, rgb(255 236 170 / 85%), rgb(255 236 170 / 0%));
+  filter: blur(7px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation: pillar 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes pillar {
+  from {
+    opacity: 0.45;
+    transform: scaleX(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1.25);
+  }
+}
+
+.beacon i {
+  position: absolute;
+  top: -66px;
+  left: -66px;
+  width: 132px;
+  height: 132px;
+  border: 2px solid rgb(246 221 143 / 85%);
+  border-radius: 50%;
+  animation: ripple 3s ease-out infinite;
+}
+
+.beacon i:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.beacon i:nth-child(3) {
+  animation-delay: 2s;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+/* Закрытая точка отвечает на наведение подписью: путь туда ещё не открыт. */
+.tip {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  z-index: 2;
+  padding: 5px 14px 6px;
+  border: 1px solid rgb(157 128 52 / 80%);
+  border-radius: 16px;
+  background: rgb(11 13 17 / 92%);
+  font-family: var(--font-label);
+  font-size: 17px;
+  white-space: nowrap;
+  color: var(--color-text-level);
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.9);
+  transition:
+    opacity var(--duration-fast) var(--easing),
+    transform var(--duration-base) var(--easing);
+  pointer-events: none;
+}
+
+.hotspot:hover .tip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.hotspot:hover .marker[data-status='locked'] {
+  box-shadow:
+    0 0 0 2px rgb(196 208 222 / 55%),
+    0 0 26px 6px rgb(196 208 222 / 35%);
+  animation: locked 520ms var(--easing);
+}
+
+@keyframes locked {
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  60% {
+    transform: rotate(4deg);
+  }
+}

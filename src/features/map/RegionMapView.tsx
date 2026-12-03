@@ -35,6 +35,19 @@ export function RegionMapView({ map, onOpenNode }: RegionMapViewProps) {
             className={styles.hotspot}
             style={{ left: `${node.position.x * 100}%`, top: `${node.position.y * 100}%` }}
           >
+            {node.status === 'available' ? (
+              // Маяк открытой точки: столб света и расходящиеся кольца зовут в путь.
+              <span className={styles.beacon} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            ) : null}
+            {node.status === 'locked' ? (
+              <span className={styles.tip} aria-hidden="true">
+                {node.title}: путь ещё закрыт
+              </span>
+            ) : null}
             <button
               type="button"
               className={styles.marker}
