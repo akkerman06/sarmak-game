@@ -1,14 +1,18 @@
 import { useNavigate, useParams } from 'react-router'
 import { ActivityList, useGameLocation } from '@/features/location'
 import { routes } from '@/shared/config/routes'
-import { Button, ScreenMessage } from '@/shared/ui'
-import { locationScene } from '@/widgets/scenes'
+import { Button, ScreenMessage, useWarmUp } from '@/shared/ui'
+import { awakeningScene, locationScene, sunsetScene } from '@/widgets/scenes'
 import { GameLayout } from './GameLayout'
 
 export default function LocationPage() {
   const { locationId = '' } = useParams()
   const navigate = useNavigate()
   const location = useGameLocation(locationId)
+  useWarmUp(
+    () => Promise.all([import('./SarmakAwakeningPage'), import('./MatchingPairsPage')]),
+    [awakeningScene.background, sunsetScene.background],
+  )
 
   return (
     <GameLayout

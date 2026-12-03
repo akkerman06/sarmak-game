@@ -89,6 +89,11 @@ export function Stage({ children, size = DESKTOP_STAGE }: StageProps) {
       >
         {children}
       </div>
+      {/* На телефоне в портретной ориентации кадр слишком мелкий: просим повернуть. */}
+      <div className={styles.rotate} role="status">
+        <span className={styles.phone} aria-hidden="true" />
+        <p>Поверните телефон горизонтально</p>
+      </div>
     </div>
   )
 }

@@ -22,7 +22,7 @@ interface GameLayoutProps {
 /** Общий каркас игровых экранов: живой фон, шапка игрока, заголовок, «назад». */
 export function GameLayout({ title, scene, onBack, children }: GameLayoutProps) {
   const player = usePlayer()
-  useStageBackdrop(scene.background.fallback)
+  useStageBackdrop(scene.background.blur)
   const { Decor } = scene
 
   return (

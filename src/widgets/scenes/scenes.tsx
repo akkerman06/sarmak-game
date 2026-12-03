@@ -2,21 +2,27 @@ import type { CSSProperties } from 'react'
 import awakeningAvif1x from '@/shared/assets/games/sarmak-awakening/background@1x.avif'
 import awakeningFallback from '@/shared/assets/games/sarmak-awakening/background@1x.webp'
 import awakeningAvif2x from '@/shared/assets/games/sarmak-awakening/background@2x.avif'
+import awakeningBlur from '@/shared/assets/games/sarmak-awakening/background@blur.webp'
 import dictionaryAvif1x from '@/shared/assets/screens/dictionary/background@1x.avif'
 import dictionaryFallback from '@/shared/assets/screens/dictionary/background@1x.webp'
 import dictionaryAvif2x from '@/shared/assets/screens/dictionary/background@2x.avif'
+import dictionaryBlur from '@/shared/assets/screens/dictionary/background@blur.webp'
 import sunsetAvif1x from '@/shared/assets/games/matching-pairs/background@1x.avif'
 import sunsetFallback from '@/shared/assets/games/matching-pairs/background@1x.webp'
 import sunsetAvif2x from '@/shared/assets/games/matching-pairs/background@2x.avif'
+import sunsetBlur from '@/shared/assets/games/matching-pairs/background@blur.webp'
 import locationAvif1x from '@/shared/assets/screens/location/background@1x.avif'
 import locationFallback from '@/shared/assets/screens/location/background@1x.webp'
 import locationAvif2x from '@/shared/assets/screens/location/background@2x.avif'
+import locationBlur from '@/shared/assets/screens/location/background@blur.webp'
 import loginAvif1x from '@/shared/assets/screens/login/background@1x.avif'
 import loginFallback from '@/shared/assets/screens/login/background@1x.webp'
 import loginAvif2x from '@/shared/assets/screens/login/background@2x.avif'
+import loginBlur from '@/shared/assets/screens/login/background@blur.webp'
 import mapAvif1x from '@/shared/assets/screens/map/background@1x.avif'
 import mapFallback from '@/shared/assets/screens/map/background@1x.webp'
 import mapAvif2x from '@/shared/assets/screens/map/background@2x.avif'
+import mapBlur from '@/shared/assets/screens/map/background@blur.webp'
 import styles from './decor.module.css'
 import type { SceneConfig } from './types'
 
@@ -36,7 +42,13 @@ const FIREFLY = '226, 255, 130'
 
 /** Ночная долина на экране входа: звёзды, огни башен, светлячки у реки. */
 export const loginScene: SceneConfig = {
-  background: { avif1x: loginAvif1x, avif2x: loginAvif2x, fallback: loginFallback, width: 1440 },
+  background: {
+    avif1x: loginAvif1x,
+    avif2x: loginAvif2x,
+    fallback: loginFallback,
+    blur: loginBlur,
+    width: 1440,
+  },
   depth: 10,
   particles: [
     {
@@ -84,7 +96,13 @@ export const loginScene: SceneConfig = {
 
 /** Закатная долина в игре: светлячки и тёплое дыхание солнца над хребтом. */
 export const sunsetScene: SceneConfig = {
-  background: { avif1x: sunsetAvif1x, avif2x: sunsetAvif2x, fallback: sunsetFallback, width: 1440 },
+  background: {
+    avif1x: sunsetAvif1x,
+    avif2x: sunsetAvif2x,
+    fallback: sunsetFallback,
+    blur: sunsetBlur,
+    width: 1440,
+  },
   depth: 8,
   particles: [
     {
@@ -124,6 +142,7 @@ export const locationScene: SceneConfig = {
     avif1x: locationAvif1x,
     avif2x: locationAvif2x,
     fallback: locationFallback,
+    blur: locationBlur,
     width: 1440,
   },
   depth: 8,
@@ -186,7 +205,13 @@ export const locationScene: SceneConfig = {
 
 /** Карта региона: фон неподвижен, над ним плывут тени облаков и мерцают огни сёл. */
 export const mapScene: SceneConfig = {
-  background: { avif1x: mapAvif1x, avif2x: mapAvif2x, fallback: mapFallback, width: 1440 },
+  background: {
+    avif1x: mapAvif1x,
+    avif2x: mapAvif2x,
+    fallback: mapFallback,
+    blur: mapBlur,
+    width: 1440,
+  },
   depth: 0,
   particles: [
     {
@@ -242,6 +267,7 @@ export const dictionaryScene: SceneConfig = {
     avif1x: dictionaryAvif1x,
     avif2x: dictionaryAvif2x,
     fallback: dictionaryFallback,
+    blur: dictionaryBlur,
     width: 1440,
   },
   depth: 9,
@@ -323,6 +349,7 @@ export const awakeningScene: SceneConfig = {
     avif1x: awakeningAvif1x,
     avif2x: awakeningAvif2x,
     fallback: awakeningFallback,
+    blur: awakeningBlur,
     width: 1440,
   },
   depth: 10,

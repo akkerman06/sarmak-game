@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Picture, type ResponsiveImage } from '../Picture'
+import { Picture } from '../Picture'
+import type { ResponsiveImage } from '../pictureSources'
 import styles from './SceneBackground.module.css'
 
 interface SceneBackgroundProps {

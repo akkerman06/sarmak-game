@@ -1,16 +1,7 @@
 import type { MapNode, RegionMap } from '@/shared/api'
-import nodesAvif1x from '@/shared/assets/screens/map/nodes@1x.avif'
-import nodesFallback from '@/shared/assets/screens/map/nodes@1x.webp'
-import nodesAvif2x from '@/shared/assets/screens/map/nodes@2x.avif'
-import { Picture, type ResponsiveImage } from '@/shared/ui'
+import { Picture } from '@/shared/ui'
+import { MAP_NODES_IMAGE } from './nodesImage'
 import styles from './RegionMapView.module.css'
-
-const NODES: ResponsiveImage = {
-  avif1x: nodesAvif1x,
-  avif2x: nodesAvif2x,
-  fallback: nodesFallback,
-  width: 1299,
-}
 
 interface RegionMapViewProps {
   map: RegionMap
@@ -35,7 +26,7 @@ const STATUS_LABEL: Record<MapNode['status'], string> = {
 export function RegionMapView({ map, onOpenNode }: RegionMapViewProps) {
   return (
     <div className={styles.map}>
-      <Picture className={styles.nodes} image={NODES} />
+      <Picture className={styles.nodes} image={MAP_NODES_IMAGE} />
 
       <ul className={styles.hotspots}>
         {map.nodes.map((node) => (

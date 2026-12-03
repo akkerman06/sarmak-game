@@ -58,6 +58,10 @@ def picture(folder, name, base, crop=None, opaque=True):
     save(image, base + '@2x.avif', 50 if opaque else 60)
     save(half, base + '@1x.avif', 62)
     save(half, base + '@1x.webp', 78 if opaque else 86)
+    if opaque:
+        # Крошечная копия для размытых полей вокруг кадра: её всё равно размывает CSS.
+        save(image.resize((360, round(360 * image.height / image.width)), Image.LANCZOS),
+             base + '@blur.webp', 60)
 
 
 # Рамки из UI Kit (нарезка 3-slice и 9-slice описана в секции 13 макета).

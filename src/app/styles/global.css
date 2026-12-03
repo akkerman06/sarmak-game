@@ -16,6 +16,10 @@ body,
 body {
   margin: 0;
   overflow: hidden;
+  /* На телефоне страница не тянется за пальцем и не выделяет интерфейс. */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
   background: var(--color-surface-base);
   color: var(--color-text-primary);
   font-family: var(--font-body);
@@ -35,6 +39,17 @@ button,
 input {
   font: inherit;
   color: inherit;
+}
+
+/* Касание срабатывает сразу, без ожидания двойного тапа и увеличения страницы. */
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+img {
+  -webkit-user-drag: none;
 }
 
 :focus-visible {

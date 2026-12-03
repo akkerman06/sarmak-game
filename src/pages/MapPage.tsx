@@ -1,13 +1,17 @@
 import { useNavigate } from 'react-router'
 import { MapScenery, MapSidebar, RegionMapView, useRegionMap } from '@/features/map'
 import { routes } from '@/shared/config/routes'
-import { Button, ScreenMessage } from '@/shared/ui'
-import { mapScene } from '@/widgets/scenes'
+import { Button, ScreenMessage, useWarmUp } from '@/shared/ui'
+import { dictionaryScene, locationScene, mapScene } from '@/widgets/scenes'
 import { GameLayout } from './GameLayout'
 
 export default function MapPage() {
   const navigate = useNavigate()
   const map = useRegionMap()
+  useWarmUp(
+    () => Promise.all([import('./LocationPage'), import('./DictionaryPage')]),
+    [locationScene.background, dictionaryScene.background],
+  )
 
   return (
     <GameLayout scene={mapScene}>

@@ -1,4 +1,5 @@
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { MAP_NODES_IMAGE } from '@/features/map'
 import { useSessionStore } from '@/entities/session'
 import { LoginForm } from '@/features/auth'
 import characterMan from '@/shared/assets/screens/login/character-man@2x.webp'
@@ -7,8 +8,8 @@ import characterWoman from '@/shared/assets/screens/login/character-woman@2x.web
 import logoRing from '@/shared/assets/screens/login/logo-ring@2x.png'
 import logo from '@/shared/assets/screens/login/logo@2x.webp'
 import { routes } from '@/shared/config/routes'
-import { AmbientProvider, SceneBackground, useStageBackdrop } from '@/shared/ui'
-import { loginScene } from '@/widgets/scenes'
+import { AmbientProvider, SceneBackground, useStageBackdrop, useWarmUp } from '@/shared/ui'
+import { loginScene, mapScene } from '@/widgets/scenes'
 import styles from './LoginPage.module.css'
 
 const { Decor } = loginScene
@@ -17,7 +18,9 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const isAuthorized = useSessionStore((state) => state.accessToken !== null)
-  useStageBackdrop(loginScene.background.fallback)
+  useStageBackdrop(loginScene.background.blur)
+  // Пока игрок вводит почту и пароль, готовим карту.
+  useWarmUp(() => import('./MapPage'), [mapScene.background, MAP_NODES_IMAGE])
 
   const state = location.state as { from?: string } | null
   const destination = state?.from ?? routes.map
