@@ -1,6 +1,13 @@
 import { ApiError, type ApiClient } from '../client'
-import type { Player, RoundResult } from '../schemas'
-import { demoLocations, demoPlayer, demoRegionMap, demoWordPairs } from './fixtures'
+import type { DictionaryEntry, Player, RoundResult, RoundStats } from '../schemas'
+import {
+  demoAwakening,
+  demoDictionary,
+  demoLocations,
+  demoPlayer,
+  demoRegionMap,
+  demoWordPairs,
+} from './fixtures'
 
 export interface MockClientOptions {
   /** Искусственная задержка ответа, чтобы были видны состояния загрузки. */
@@ -30,10 +37,20 @@ export function createMockClient(options: MockClientOptions = {}): ApiClient {
   let roundCounter = 0
   const results = new Map<string, RoundResult & { claimed: boolean }>()
   const openRounds = new Set<string>()
+  const dictionary: DictionaryEntry[] = structuredClone(demoDictionary)
 
   const respond = async <T>(produce: () => T): Promise<T> => {
     if (latencyMs > 0) await new Promise((resolve) => setTimeout(resolve, latencyMs))
     return structuredClone(produce())
+  }
+
+  /** Закрывает раунд и назначает награды. В демо они одинаковы для всех игр. */
+  const completeRound = (roundId: string, stats: RoundStats): RoundResult => {
+    requireAuth()
+    if (!openRounds.delete(roundId)) throw new ApiError('not_found', 'Раунд не найден', 404)
+    const result = { roundId, stats, rewards: { xp: 200, gems: 3, hearts: 1 }, claimed: false }
+    results.set(roundId, result)
+    return { roundId, stats, rewards: result.rewards }
   }
 
   const requireAuth = () => {
@@ -85,14 +102,18 @@ export function createMockClient(options: MockClientOptions = {}): ApiClient {
         return { roundId, activityId, pairs: demoWordPairs, columns: 6 }
       }),
 
-    completeMatchingPairs: (roundId, stats) =>
+    completeMatchingPairs: (roundId, stats) => respond(() => completeRound(roundId, stats)),
+
+    startSarmakAwakening: (activityId) =>
       respond(() => {
         requireAuth()
-        if (!openRounds.delete(roundId)) throw new ApiError('not_found', 'Раунд не найден', 404)
-        const result = { roundId, stats, rewards: { xp: 200, gems: 3, hearts: 1 }, claimed: false }
-        results.set(roundId, result)
-        return { roundId, stats, rewards: result.rewards }
+        roundCounter += 1
+        const roundId = `round-${roundCounter}`
+        openRounds.add(roundId)
+        return { roundId, activityId, ...demoAwakening }
       }),
+
+    completeSarmakAwakening: (roundId, stats) => respond(() => completeRound(roundId, stats)),
 
     claimRoundRewards: (roundId) =>
       respond(() => {
@@ -104,6 +125,21 @@ export function createMockClient(options: MockClientOptions = {}): ApiClient {
           player = applyRewards(player, result.rewards)
         }
         return player
+      }),
+
+    getDictionary: () =>
+      respond(() => {
+        requireAuth()
+        return { entries: dictionary }
+      }),
+
+    setWordFavorite: (entryId, isFavorite) =>
+      respond(() => {
+        requireAuth()
+        const entry = dictionary.find((candidate) => candidate.id === entryId)
+        if (!entry) throw new ApiError('not_found', 'Слово не найдено', 404)
+        entry.isFavorite = isFavorite
+        return entry
       }),
   }
 }

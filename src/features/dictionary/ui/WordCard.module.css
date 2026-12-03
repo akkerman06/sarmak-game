@@ -1,0 +1,372 @@
+/* «Персонаж» из макета: бумажный лист 492×682 в точке 918,301. */
+.card {
+  position: absolute;
+  top: 301px;
+  left: 918px;
+  width: 492px;
+  height: 682px;
+  perspective: 1600px;
+  /* Карточка раскрывается, как страница книги. */
+  animation: unfold 900ms 420ms cubic-bezier(0.2, 0.9, 0.3, 1.12) both;
+  transform-origin: left center;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(-64deg) translateX(40px);
+  }
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: url('@/shared/assets/screens/dictionary/paper@2x.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 18px 26px rgb(0 0 0 / 40%));
+  font-family: var(--font-button-large);
+  color: #1c1a17;
+  /* Лист едва заметно парит. */
+  animation: hover 7s ease-in-out infinite;
+}
+
+@keyframes hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(0.25deg);
+  }
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+}
+
+/* Строки листа проявляются сверху вниз, одна за другой. */
+.word,
+.rule,
+.chip,
+.translation,
+.heading,
+.example,
+.noExamples,
+.related {
+  animation: ink 520ms calc(var(--line) * 70ms + 160ms) var(--easing) backwards;
+}
+
+@keyframes ink {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(12px);
+  }
+}
+
+.word {
+  position: absolute;
+  top: 46px;
+  left: 80px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.sound {
+  top: 41px;
+  left: 241px;
+  animation: stamp 480ms 260ms var(--easing) backwards;
+}
+
+.translate {
+  position: absolute;
+  top: 50px;
+  left: 313px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid #2a2622;
+  border-radius: 7px;
+  background: none;
+  color: #2a2622;
+  cursor: pointer;
+  animation: stamp 480ms 330ms var(--easing) backwards;
+  transition:
+    transform var(--duration-fast) var(--easing),
+    background var(--duration-base) var(--easing),
+    color var(--duration-base) var(--easing);
+}
+
+.translate svg {
+  width: 22px;
+  height: 22px;
+}
+
+.translate:hover {
+  transform: scale(1.14) rotate(-4deg);
+}
+
+.translate[aria-pressed='true'] {
+  background: #2a2622;
+  color: #f5ead2;
+}
+
+.favorite {
+  top: 44px;
+  left: 368px;
+  animation: stamp 480ms 400ms var(--easing) backwards;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+
+.rule {
+  position: absolute;
+  left: 26px;
+  width: 416px;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(90deg, rgb(168 133 62 / 90%), rgb(168 133 62 / 55%));
+  transform-origin: left center;
+  animation-name: draw;
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+.chip {
+  position: absolute;
+  top: 121px;
+  left: 26px;
+  width: 70px;
+  height: 38px;
+  border: 1px solid #a98a62;
+  border-radius: 19px;
+  background: linear-gradient(#d2b792, #bfa07a);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 30%);
+  font-size: 22px;
+  line-height: 33px;
+  text-align: center;
+  color: #5b4630;
+}
+
+.translation {
+  position: absolute;
+  top: 123px;
+  left: 127px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 24px;
+  line-height: 36px;
+  color: inherit;
+  cursor: default;
+  transition:
+    filter 420ms var(--easing),
+    opacity 420ms var(--easing);
+}
+
+.translation[data-hidden] {
+  filter: blur(10px);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.heading {
+  position: absolute;
+  top: 192px;
+  left: 26px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.examples {
+  position: absolute;
+  top: 270px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 92px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  position: relative;
+  padding: 0 26px 0 80px;
+}
+
+.example p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 29px;
+}
+
+.exampleSound {
+  top: -8px;
+  left: 24px;
+}
+
+.term {
+  display: inline-block;
+  border-bottom: 2px dotted rgb(110 92 64 / 55%);
+  line-height: 24px;
+  transition:
+    background var(--duration-fast) var(--easing),
+    transform var(--duration-fast) var(--easing),
+    border-color var(--duration-fast) var(--easing);
+}
+
+.term:hover {
+  border-bottom-color: #a2752a;
+  border-radius: 4px 4px 0 0;
+  background: rgb(214 170 80 / 32%);
+  transform: translateY(-2px);
+}
+
+.term[data-headword] {
+  border-bottom: 2px solid #a2752a;
+  font-weight: 600;
+  color: #6f4a12;
+}
+
+.noExamples {
+  position: absolute;
+  top: 262px;
+  left: 26px;
+  width: 416px;
+  margin: 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 27px;
+  color: rgb(60 50 36 / 70%);
+}
+
+.related {
+  position: absolute;
+  top: 356px;
+  left: 26px;
+  width: 416px;
+}
+
+.related[data-below-example] {
+  top: 470px;
+}
+
+.relatedHeading {
+  margin: 0 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(168 133 62 / 55%);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.relatedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relatedList li {
+  animation: chip-in 420ms calc(var(--chip) * 60ms + 620ms) var(--easing) backwards;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.7);
+  }
+}
+
+.relatedWord {
+  padding: 5px 16px 7px;
+  border: 1px solid #a98a62;
+  border-radius: 19px;
+  background: rgb(210 183 146 / 28%);
+  font: inherit;
+  font-size: 20px;
+  line-height: 26px;
+  color: #3b2e1c;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--easing),
+    transform var(--duration-fast) var(--easing),
+    box-shadow var(--duration-fast) var(--easing);
+}
+
+.relatedWord:hover {
+  background: linear-gradient(#d2b792, #bfa07a);
+  box-shadow: 0 5px 10px rgb(60 40 10 / 28%);
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+
+.relatedWord:active {
+  transform: scale(0.95);
+}
+
+.placeholder {
+  position: absolute;
+  top: 270px;
+  left: 60px;
+  width: 372px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 29px;
+  text-align: center;
+  color: rgb(60 50 36 / 70%);
+}
+
+/*
+ * Перелистывание: верхний лист поворачивается вокруг левого края и исчезает,
+ * открывая новое слово.
+ */
+.leaf {
+  position: absolute;
+  inset: 9px 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #eadbba, #f5ead2 28%, #f1e3c4 80%, #dccaa3);
+  box-shadow: 14px 0 26px rgb(60 40 10 / 28%);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: turn 640ms cubic-bezier(0.5, 0, 0.75, 0.6) forwards;
+  pointer-events: none;
+}
+
+@keyframes turn {
+  0% {
+    opacity: 1;
+    transform: perspective(3200px) rotateY(0);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: perspective(3200px) rotateY(-96deg);
+  }
+}

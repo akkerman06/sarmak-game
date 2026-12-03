@@ -1,0 +1,67 @@
+.next {
+  position: absolute;
+  top: 942px;
+  left: 1354px;
+  z-index: 3;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--easing),
+    opacity var(--duration-base) var(--easing),
+    filter var(--duration-base) var(--easing);
+}
+
+.next img {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 68.5px;
+  height: 68.5px;
+  max-width: none;
+}
+
+.next:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.7);
+  cursor: default;
+}
+
+/* Готовая кнопка пульсирует золотым кольцом, стрелка подталкивает вправо. */
+.next:not(:disabled) {
+  box-shadow: 0 0 0 0 rgb(246 221 143 / 80%);
+  animation: call 1.6s ease-out infinite;
+}
+
+.next:not(:disabled) img {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+.next:not(:disabled):hover {
+  transform: scale(1.15);
+}
+
+@keyframes call {
+  0% {
+    box-shadow: 0 0 0 0 rgb(246 221 143 / 85%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 26px rgb(246 221 143 / 0%);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+}

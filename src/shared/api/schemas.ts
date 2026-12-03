@@ -88,12 +88,72 @@ export const wordPairSchema = z.object({
   sides: z.tuple([wordSchema, wordSchema]),
 })
 
+export const partOfSpeechSchema = z.enum(['noun', 'verb', 'adjective', 'adverb', 'other'])
+
+export const dictionaryExampleSchema = z.object({
+  id: z.string(),
+  /** Предложение на ингушском с изучаемым словом. */
+  text: z.string(),
+})
+
+export const dictionaryEntrySchema = z.object({
+  id: z.string(),
+  /** Слово на ингушском. */
+  word: z.string(),
+  /** Перевод на русский. */
+  translation: z.string(),
+  partOfSpeech: partOfSpeechSchema,
+  /** Тема слова: «еда», «семья» и так далее. */
+  category: z.string(),
+  isFavorite: z.boolean(),
+  examples: z.array(dictionaryExampleSchema),
+})
+
+/**
+ * Словарь игрока. В демо он приходит одним ответом. Для полного словаря
+ * метод получит параметры поиска и постраничную выдачу, форма записи останется.
+ */
+export const dictionarySchema = z.object({
+  entries: z.array(dictionaryEntrySchema),
+})
+
 export const matchingPairsRoundSchema = z.object({
   roundId: z.string(),
   activityId: z.string(),
   pairs: z.array(wordPairSchema).min(1),
   /** Число колонок игрового поля в макете для экрана 1440 px. */
   columns: z.number().int().positive(),
+})
+
+export const studyWordSchema = z.object({
+  id: z.string(),
+  /** Слово на ингушском. */
+  native: z.string(),
+  /** Перевод на русский. */
+  translation: z.string(),
+})
+
+export const studySentenceSchema = z.object({
+  id: z.string(),
+  /** Предложение на ингушском. */
+  text: z.string(),
+})
+
+/**
+ * Раунд «Пробуждения саьрмака»: четыре этапа подряд. Идентификаторы слов
+ * и предложений уникальны в пределах раунда.
+ */
+export const sarmakAwakeningRoundSchema = z.object({
+  roundId: z.string(),
+  activityId: z.string(),
+  /** Слова, которые игрок слушает и произносит. Каждое будит своего саьрмака. */
+  words: z.array(studyWordSchema).min(1).max(3),
+  /** Предложения для прослушивания. */
+  sentences: z.array(studySentenceSchema).min(1).max(3),
+  /** Слово с примером употребления. */
+  spotlight: z.object({ word: studyWordSchema, sentence: studySentenceSchema }),
+  /** Пары для сопоставления слова и перевода. */
+  pairs: z.array(wordPairSchema).min(1).max(6),
 })
 
 export const roundStatsSchema = z.object({
@@ -126,7 +186,14 @@ export type Activity = z.infer<typeof activitySchema>
 export type GameLocation = z.infer<typeof locationSchema>
 export type Word = z.infer<typeof wordSchema>
 export type WordPair = z.infer<typeof wordPairSchema>
+export type PartOfSpeech = z.infer<typeof partOfSpeechSchema>
+export type DictionaryExample = z.infer<typeof dictionaryExampleSchema>
+export type DictionaryEntry = z.infer<typeof dictionaryEntrySchema>
+export type Dictionary = z.infer<typeof dictionarySchema>
 export type MatchingPairsRound = z.infer<typeof matchingPairsRoundSchema>
+export type StudyWord = z.infer<typeof studyWordSchema>
+export type StudySentence = z.infer<typeof studySentenceSchema>
+export type SarmakAwakeningRound = z.infer<typeof sarmakAwakeningRoundSchema>
 export type RoundStats = z.infer<typeof roundStatsSchema>
 export type Rewards = z.infer<typeof rewardsSchema>
 export type RoundResult = z.infer<typeof roundResultSchema>

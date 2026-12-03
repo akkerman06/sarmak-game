@@ -7,6 +7,24 @@
   position: relative;
   width: 205px;
   height: 192px;
+  /* Раздача: карточки вылетают одна за другой и встают на место. */
+  animation: deal 620ms calc(var(--index) * 45ms + 250ms) var(--easing) both;
+}
+
+@keyframes deal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 90px, 0) scale(0.4) rotate(-12deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.04) rotate(1deg);
+  }
+
+  100% {
+    transform: none;
+  }
 }
 
 .tile {
@@ -44,12 +62,74 @@
   opacity: 1;
 }
 
+/* Найденная пара вспыхивает золотом, подпрыгивает и растворяется. */
 .tile[data-view='matched'] {
-  opacity: 0;
-  transform: scale(0.85);
   pointer-events: none;
-  /* Пара исчезает после короткой паузы, чтобы игрок успел её увидеть. */
-  transition-delay: 350ms;
+  animation: matched 950ms var(--easing) forwards;
+}
+
+.tile[data-view='matched']::after {
+  border-color: var(--color-text-level);
+  box-shadow:
+    0 0 26px rgb(246 221 143 / 90%),
+    inset 0 0 22px rgb(246 221 143 / 55%);
+  opacity: 1;
+}
+
+@keyframes matched {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1.14) rotate(2deg);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.06) rotate(-1deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-40px) rotate(6deg);
+  }
+}
+
+/* Несовпавшая пара краснеет и качает головой. */
+.tile[data-mismatched] {
+  animation: refuse 520ms 380ms var(--easing);
+}
+
+.tile[data-mismatched]::after {
+  border-color: var(--color-state-error);
+  box-shadow: 0 0 22px rgb(174 56 56 / 85%);
+  opacity: 1;
+}
+
+@keyframes refuse {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+
+  20% {
+    transform: translateX(-10px) rotate(-3deg);
+  }
+
+  40% {
+    transform: translateX(10px) rotate(3deg);
+  }
+
+  60% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+
+  80% {
+    transform: translateX(7px) rotate(2deg);
+  }
 }
 
 .art {
@@ -86,8 +166,37 @@
   transform: rotateY(180deg);
 }
 
+/* Закрытые кристаллы мерцают вразнобой, пока ждут хода. */
+.closed {
+  animation: glint 3.6s calc(var(--index) * -0.47s) ease-in-out infinite;
+}
+
+@keyframes glint {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.16);
+  }
+}
+
+.tile:not(:disabled) {
+  transition: transform var(--duration-fast) var(--easing);
+}
+
+.tile:hover:not(:disabled) {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
 .tile:hover:not(:disabled) .closed {
-  filter: brightness(1.15) drop-shadow(0 0 10px rgb(70 220 230 / 55%));
+  filter: brightness(1.25) drop-shadow(0 0 14px rgb(70 220 230 / 75%));
+  animation: none;
 }
 
 .word {
@@ -104,6 +213,7 @@
   line-height: 1.05;
   text-align: center;
   color: var(--color-text-primary);
+  text-shadow: 0 0 14px rgb(120 240 250 / 55%);
 }
 
 .word[data-size='m'] {
@@ -112,4 +222,9 @@
 
 .word[data-size='s'] {
   font-size: 30px;
+}
+
+.tile[data-mismatched] .open img {
+  filter: drop-shadow(0 0 16px rgb(226 72 72 / 90%)) saturate(0.7);
+  transition: filter var(--duration-fast) var(--easing);
 }

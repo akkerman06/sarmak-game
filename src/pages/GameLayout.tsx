@@ -1,31 +1,43 @@
 import type { ReactNode } from 'react'
 import { PlayerHud, usePlayer } from '@/entities/player'
 import backImage from '@/shared/assets/ui/hud/button-back@2x.png'
-import { IconButton, ScreenTitle, useStageBackdrop } from '@/shared/ui'
+import {
+  AmbientProvider,
+  IconButton,
+  SceneBackground,
+  ScreenTitle,
+  useStageBackdrop,
+} from '@/shared/ui'
+import type { SceneConfig } from '@/widgets/scenes'
 import styles from './GameLayout.module.css'
 
 interface GameLayoutProps {
   title?: string
-  /** Фоновая иллюстрация экрана на весь кадр. */
-  background?: string
+  /** Живой фон экрана: иллюстрация, частицы, декор. */
+  scene: SceneConfig
   onBack?: () => void
   children: ReactNode
 }
 
-/** Общий каркас игровых экранов: фон, шапка игрока, заголовок, «назад». */
-export function GameLayout({ title, background, onBack, children }: GameLayoutProps) {
+/** Общий каркас игровых экранов: живой фон, шапка игрока, заголовок, «назад». */
+export function GameLayout({ title, scene, onBack, children }: GameLayoutProps) {
   const player = usePlayer()
-  useStageBackdrop(background)
+  useStageBackdrop(scene.background.blur)
+  const { Decor } = scene
 
   return (
     <main className={styles.layout}>
-      {background ? <img className={styles.background} src={background} alt="" /> : null}
-      {player.data ? <PlayerHud player={player.data} /> : null}
-      {onBack ? (
-        <IconButton image={backImage} label="Назад" x={28} y={165} onClick={onBack} />
-      ) : null}
-      {title ? <ScreenTitle>{title}</ScreenTitle> : null}
-      {children}
+      <SceneBackground image={scene.background} depth={scene.depth}>
+        {Decor ? <Decor /> : null}
+      </SceneBackground>
+      <AmbientProvider layers={scene.particles}>
+        {player.data ? <PlayerHud player={player.data} /> : null}
+        {onBack ? (
+          <IconButton image={backImage} label="Назад" x={28} y={165} onClick={onBack} />
+        ) : null}
+        {title ? <ScreenTitle>{title}</ScreenTitle> : null}
+        {children}
+      </AmbientProvider>
     </main>
   )
 }

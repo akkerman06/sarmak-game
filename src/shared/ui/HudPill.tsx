@@ -11,6 +11,8 @@ interface HudPillProps {
   /** Смещение и размер значка относительно пилюли, как в макете. */
   iconBox: { x: number; y: number; width: number; height: number }
   label: string
+  /** При смене этого значения пилюля коротко подпрыгивает. */
+  bumpKey?: string | number
   children: ReactNode
 }
 
@@ -18,7 +20,16 @@ interface HudPillProps {
 const TRANSPARENT_TAIL = 15
 
 /** Резная пилюля HUD со значком и числом (Desktop/HUD/Pill). */
-export function HudPill({ x, y, width = 152, icon, iconBox, label, children }: HudPillProps) {
+export function HudPill({
+  x,
+  y,
+  width = 152,
+  icon,
+  iconBox,
+  label,
+  bumpKey,
+  children,
+}: HudPillProps) {
   return (
     <div
       className={styles.pill}
@@ -39,7 +50,8 @@ export function HudPill({ x, y, width = 152, icon, iconBox, label, children }: H
           } as CSSProperties
         }
       />
-      <span className={styles.value} aria-hidden="true">
+      {/* Смена key перезапускает анимацию подпрыгивания. */}
+      <span key={bumpKey} className={styles.value} aria-hidden="true">
         {children}
       </span>
     </div>

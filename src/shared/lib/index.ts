@@ -1,3 +1,5 @@
 export { formatDuration } from './formatDuration'
+export { whenIdle } from './idle'
+export { prefersReducedMotion } from './motion'
 export { createSeededRng, shuffle } from './random'
 export type { Rng } from './random'

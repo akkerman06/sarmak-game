@@ -14,3 +14,21 @@ class ResizeObserverStub implements ResizeObserver {
   disconnect() {}
 }
 globalThis.ResizeObserver ??= ResizeObserverStub
+
+// В jsdom нет matchMedia. Тесты идут в режиме «уменьшить движение»:
+// так не запускаются частицы на canvas и покадровые пересчёты.
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+  }) as unknown as MediaQueryList
+
+// Предупреждения React (повторяющиеся ключи, обновления вне act) считаются
+// ошибкой теста: в продакшен-сборке они молчат и превращаются в баги на экране.
+const reportConsoleError = console.error.bind(console)
+console.error = (...args: unknown[]) => {
+  reportConsoleError(...args)
+  throw new Error(`console.error в тесте: ${String(args[0])}`)
+}

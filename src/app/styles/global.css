@@ -16,6 +16,10 @@ body,
 body {
   margin: 0;
   overflow: hidden;
+  /* На телефоне страница не тянется за пальцем и не выделяет интерфейс. */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
   background: var(--color-surface-base);
   color: var(--color-text-primary);
   font-family: var(--font-body);
@@ -37,6 +41,17 @@ input {
   color: inherit;
 }
 
+/* Касание срабатывает сразу, без ожидания двойного тапа и увеличения страницы. */
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
@@ -48,5 +63,34 @@ input {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Переход между экранами (View Transitions API): старый экран уходит
+ * с лёгким наплывом, новый проявляется. В браузерах без поддержки экраны
+ * просто сменяются.
+ */
+::view-transition-old(root) {
+  animation: screen-out 340ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: screen-in 520ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+    filter: blur(6px) brightness(0.6);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    filter: blur(8px) brightness(1.4);
+    transform: scale(0.97);
   }
 }

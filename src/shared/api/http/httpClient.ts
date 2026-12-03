@@ -2,11 +2,14 @@ import type { z } from 'zod'
 import { ApiError, type ApiClient, type ApiErrorCode } from '../client'
 import {
   authSessionSchema,
+  dictionaryEntrySchema,
+  dictionarySchema,
   locationSchema,
   matchingPairsRoundSchema,
   playerSchema,
   regionMapSchema,
   roundResultSchema,
+  sarmakAwakeningRoundSchema,
 } from '../schemas'
 
 export interface HttpClientOptions {
@@ -17,6 +20,8 @@ export interface HttpClientOptions {
   onUnauthorized?: () => void
   fetchImpl?: typeof fetch
 }
+
+type HttpMethod = 'GET' | 'POST' | 'PUT'
 
 const STATUS_TO_CODE: Record<number, ApiErrorCode> = {
   400: 'validation',
@@ -34,7 +39,7 @@ const STATUS_TO_CODE: Record<number, ApiErrorCode> = {
 export function createHttpClient(options: HttpClientOptions): ApiClient {
   const { baseUrl, getAccessToken, onUnauthorized, fetchImpl = fetch } = options
 
-  async function call(method: 'GET' | 'POST', path: string, body?: unknown): Promise<Response> {
+  async function call(method: HttpMethod, path: string, body?: unknown): Promise<Response> {
     const token = getAccessToken()
     let response: Response
 
@@ -62,7 +67,7 @@ export function createHttpClient(options: HttpClientOptions): ApiClient {
 
   /** Запрос с телом ответа. Ответ проверяется схемой контракта. */
   async function request<Schema extends z.ZodType>(
-    method: 'GET' | 'POST',
+    method: HttpMethod,
     path: string,
     schema: Schema,
     body?: unknown,
@@ -98,8 +103,24 @@ export function createHttpClient(options: HttpClientOptions): ApiClient {
         roundResultSchema,
         stats,
       ),
+    startSarmakAwakening: (activityId) =>
+      request('POST', '/games/sarmak-awakening/rounds', sarmakAwakeningRoundSchema, { activityId }),
+    completeSarmakAwakening: (roundId, stats) =>
+      request(
+        'POST',
+        `/games/sarmak-awakening/rounds/${encodeURIComponent(roundId)}/complete`,
+        roundResultSchema,
+        stats,
+      ),
+
     claimRoundRewards: (roundId) =>
       request('POST', `/rounds/${encodeURIComponent(roundId)}/claim`, playerSchema),
+
+    getDictionary: () => request('GET', '/dictionary', dictionarySchema),
+    setWordFavorite: (entryId, isFavorite) =>
+      request('PUT', `/dictionary/${encodeURIComponent(entryId)}/favorite`, dictionaryEntrySchema, {
+        isFavorite,
+      }),
   }
 }
 

@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ProgressBar, ResultPanel, RewardFlight, useClaimRewards } from '@/entities/round'
 import type { MatchingPairsRound } from '@/shared/api'
 import pauseImage from '@/shared/assets/ui/hud/button-pause@2x.png'
 import soundImage from '@/shared/assets/ui/hud/button-sound@2x.png'
 import hourglassIcon from '@/shared/assets/ui/icon/hourglass@2x.png'
 import { formatDuration } from '@/shared/lib'
-import { Button, HudPill, IconButton, ScreenMessage } from '@/shared/ui'
+import { Button, HudPill, IconButton, ScreenMessage, useAmbient } from '@/shared/ui'
 import { useMatchingPairsGame } from '../model/useMatchingPairsGame'
-import { useClaimRewards, useCompleteRound } from '../model/useRound'
+import { useCompleteRound } from '../model/useRound'
 import { Board } from './Board'
+import { cardCenter } from './boardGeometry'
 import styles from './MatchingPairsGame.module.css'
-import { ProgressBar } from './ProgressBar'
-import { ResultPanel } from './ResultPanel'
 
 interface MatchingPairsGameProps {
   round: MatchingPairsRound
@@ -35,6 +35,30 @@ export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGam
       sendResult({ durationMs: elapsedMs, moves, mistakes })
     }
   }, [phase, resultNotSent, sendResult, elapsedMs, moves, mistakes])
+
+  // Искры над только что найденной парой, а в конце раунда салют над полем.
+  const ambient = useAmbient()
+  const celebrated = useRef(0)
+  const matchedCount = state.matchedPairIds.length
+  useEffect(() => {
+    if (matchedCount <= celebrated.current) return
+    celebrated.current = matchedCount
+    const pairId = state.matchedPairIds[matchedCount - 1]
+    state.cards.forEach((card, index) => {
+      if (card.pairId !== pairId) return
+      const { x, y } = cardCenter(index, round.columns)
+      ambient.burst(x, y, { count: 22, power: 260 })
+    })
+    if (matchedCount === round.pairs.length) {
+      for (const [x, y] of [
+        [420, 420],
+        [720, 330],
+        [1020, 420],
+      ] as const) {
+        ambient.burst(x, y, { count: 46, power: 420 })
+      }
+    }
+  }, [matchedCount, state.matchedPairIds, state.cards, round.columns, round.pairs.length, ambient])
 
   const timer = (
     <HudPill
@@ -72,6 +96,7 @@ export function MatchingPairsGame({ round, onRestart, onExit }: MatchingPairsGam
           onRestart={onRestart}
           onNext={onExit}
         />
+        {claim.isPending || claim.isSuccess ? <RewardFlight /> : null}
       </>
     )
   }

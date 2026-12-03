@@ -13,6 +13,7 @@
   left: 20px;
   width: 130px;
   height: 132.5px;
+  animation: hud-in 600ms var(--easing) both;
 }
 
 .name {
@@ -25,6 +26,7 @@
   white-space: nowrap;
   color: var(--color-text-player-name);
   text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+  animation: hud-in 600ms 80ms var(--easing) both;
 }
 
 /* Полоса опыта собрана на CSS: в растре из макета запечено число. */
@@ -38,12 +40,25 @@
   border: 1px solid rgb(217 181 106 / 60%);
   border-radius: 11px;
   background: var(--color-surface-pill);
+  animation: hud-in 600ms 140ms var(--easing) both;
 }
 
 .xpFill {
+  position: relative;
   height: 100%;
+  overflow: hidden;
   background: var(--gradient-gold-bright);
-  transition: width var(--duration-base) var(--easing);
+  transition: width 900ms var(--easing);
+}
+
+/* Блик, который время от времени пробегает по полосе опыта. */
+.xpFill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 75%) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 4.5s ease-in-out infinite;
 }
 
 .xpValue {
@@ -64,4 +79,23 @@
   left: 1236px;
   width: 181px;
   height: 50.5px;
+  animation: hud-in 600ms 200ms var(--easing) both;
+}
+
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes shine {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }

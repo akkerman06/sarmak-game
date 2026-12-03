@@ -1,5 +1,6 @@
 import type { MapNode, RegionMap } from '@/shared/api'
-import nodesImage from '@/shared/assets/screens/map/nodes@2x.webp'
+import { Picture } from '@/shared/ui'
+import { MAP_NODES_IMAGE } from './nodesImage'
 import styles from './RegionMapView.module.css'
 
 interface RegionMapViewProps {
@@ -25,7 +26,7 @@ const STATUS_LABEL: Record<MapNode['status'], string> = {
 export function RegionMapView({ map, onOpenNode }: RegionMapViewProps) {
   return (
     <div className={styles.map}>
-      <img className={styles.nodes} src={nodesImage} alt="" draggable={false} />
+      <Picture className={styles.nodes} image={MAP_NODES_IMAGE} />
 
       <ul className={styles.hotspots}>
         {map.nodes.map((node) => (

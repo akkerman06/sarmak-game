@@ -1,29 +1,16 @@
-import { useState } from 'react'
-import { createBrowserRouter, createMemoryRouter, RouterProvider } from 'react-router'
-import { getAccessToken, useSessionStore } from '@/entities/session'
-import { createApiClient } from '@/shared/api'
-import { env } from '@/shared/config/env'
+import type { QueryClient } from '@tanstack/react-query'
+import { RouterProvider } from 'react-router'
+import type { ApiClient } from '@/shared/api'
 import { AppProviders } from './AppProviders'
-import { createQueryClient } from './queryClient'
-import { appRoutes } from './routes'
+import type { AppRouter } from './router'
 
-const router =
-  env.routerMode === 'memory' ? createMemoryRouter(appRoutes) : createBrowserRouter(appRoutes)
+interface AppProps {
+  api: ApiClient
+  queryClient: QueryClient
+  router: AppRouter
+}
 
-export function App() {
-  const [queryClient] = useState(createQueryClient)
-  const [api] = useState(() =>
-    createApiClient({
-      mode: env.apiMode,
-      baseUrl: env.apiBaseUrl,
-      getAccessToken,
-      onUnauthorized: () => {
-        useSessionStore.getState().clear()
-        queryClient.clear()
-      },
-    }),
-  )
-
+export function App({ api, queryClient, router }: AppProps) {
   return (
     <AppProviders api={api} queryClient={queryClient}>
       <RouterProvider router={router} />

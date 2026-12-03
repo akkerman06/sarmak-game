@@ -1,11 +1,14 @@
 import type {
   AuthSession,
+  Dictionary,
+  DictionaryEntry,
   GameLocation,
   MatchingPairsRound,
   Player,
   RegionMap,
   RoundResult,
   RoundStats,
+  SarmakAwakeningRound,
 } from './schemas'
 
 export interface LoginCredentials {
@@ -31,8 +34,16 @@ export interface ApiClient {
   startMatchingPairs(activityId: string): Promise<MatchingPairsRound>
   /** Отправляет итог раунда. Награды считает backend. */
   completeMatchingPairs(roundId: string, stats: RoundStats): Promise<RoundResult>
+  startSarmakAwakening(activityId: string): Promise<SarmakAwakeningRound>
+  /** Отправляет итог «Пробуждения саьрмака». Ходы и ошибки считаются по этапу с парами. */
+  completeSarmakAwakening(roundId: string, stats: RoundStats): Promise<RoundResult>
+
   /** Зачисляет награды раунда игроку и возвращает обновлённый профиль. */
   claimRoundRewards(roundId: string): Promise<Player>
+
+  getDictionary(): Promise<Dictionary>
+  /** Добавляет слово в избранное или убирает из него. Возвращает обновлённую запись. */
+  setWordFavorite(entryId: string, isFavorite: boolean): Promise<DictionaryEntry>
 }
 
 export type ApiErrorCode =

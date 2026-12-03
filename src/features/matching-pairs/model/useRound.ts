@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryKeys, useApi, type RoundStats } from '@/shared/api'
 
 /**
@@ -23,14 +23,5 @@ export function useCompleteRound(roundId: string) {
   const api = useApi()
   return useMutation({
     mutationFn: (stats: RoundStats) => api.completeMatchingPairs(roundId, stats),
-  })
-}
-
-export function useClaimRewards(roundId: string) {
-  const api = useApi()
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: () => api.claimRoundRewards(roundId),
-    onSuccess: (player) => queryClient.setQueryData(queryKeys.me, player),
   })
 }

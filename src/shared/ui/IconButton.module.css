@@ -11,6 +11,14 @@
   transition:
     transform var(--duration-fast) var(--easing),
     filter var(--duration-fast) var(--easing);
+  animation: pop-in 480ms 260ms var(--easing) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-40deg);
+  }
 }
 
 .button img {
@@ -24,7 +32,8 @@
 }
 
 .button:hover:not(:disabled) {
-  filter: brightness(1.2);
+  filter: brightness(1.25) drop-shadow(0 0 10px rgb(246 221 143 / 60%));
+  transform: scale(1.08);
 }
 
 .button:active:not(:disabled) {
