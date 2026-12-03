@@ -1,0 +1,38 @@
+.layout {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, #1d2a4a, var(--color-bg) 70%);
+}
+
+.back {
+  position: absolute;
+  top: 168px;
+  left: var(--space-6);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-round);
+  background: var(--color-surface-strong);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--color-gold);
+  cursor: pointer;
+}
+
+.title {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  z-index: 1;
+  padding: var(--space-2) var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  background: var(--color-surface-strong);
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-gold-strong);
+}

@@ -1,0 +1,19 @@
+.viewport {
+  --stage-scale: 1;
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  transform: scale(var(--stage-scale));
+  transform-origin: center;
+  background: var(--color-bg);
+}

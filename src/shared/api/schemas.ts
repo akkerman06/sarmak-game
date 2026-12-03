@@ -1,0 +1,123 @@
+/**
+ * Контракт между фронтендом и backend.
+ *
+ * Схемы описывают форму ответов API. Типы выводятся из схем, поэтому
+ * контракт и типы не расходятся. HTTP-клиент проверяет каждый ответ
+ * этими схемами, и несовпадение с backend видно сразу, а не в глубине UI.
+ */
+import { z } from 'zod'
+
+export const languageSchema = z.enum(['ru', 'inh'])
+
+export const playerSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  avatarUrl: z.string().nullable(),
+  level: z.number().int().nonnegative(),
+  xp: z.number().int().nonnegative(),
+  xpToNextLevel: z.number().int().positive(),
+  gems: z.number().int().nonnegative(),
+  hearts: z.number().int().nonnegative(),
+  heartsMax: z.number().int().positive(),
+  streakDays: z.number().int().nonnegative(),
+})
+
+export const authSessionSchema = z.object({
+  accessToken: z.string(),
+  player: playerSchema,
+})
+
+export const mapNodeStatusSchema = z.enum(['locked', 'available', 'completed'])
+
+export const mapNodeSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  status: mapNodeStatusSchema,
+  /** Положение на карте в долях от её размера: 0..1 по каждой оси. */
+  position: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }),
+})
+
+export const regionMapSchema = z.object({
+  regionId: z.string(),
+  progressPercent: z.number().min(0).max(100),
+  nodes: z.array(mapNodeSchema),
+  /** Порядок прохождения: пары идентификаторов соседних точек маршрута. */
+  route: z.array(z.tuple([z.string(), z.string()])),
+})
+
+export const activityKindSchema = z.enum([
+  'matching-pairs',
+  'sarmak-awakening',
+  'sarmak-flight',
+  'reality-shards',
+  'maze-chase',
+  'match-up',
+  'legend',
+  'final-quiz',
+])
+
+export const activitySchema = z.object({
+  id: z.string(),
+  kind: activityKindSchema,
+  title: z.string(),
+  status: z.enum(['locked', 'available', 'completed']),
+})
+
+export const locationSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  activities: z.array(activitySchema),
+})
+
+export const wordSchema = z.object({
+  text: z.string(),
+  lang: languageSchema,
+})
+
+export const wordPairSchema = z.object({
+  id: z.string(),
+  /** Две стороны пары. Обычно слово и его перевод. */
+  sides: z.tuple([wordSchema, wordSchema]),
+})
+
+export const matchingPairsRoundSchema = z.object({
+  roundId: z.string(),
+  activityId: z.string(),
+  pairs: z.array(wordPairSchema).min(1),
+  /** Число колонок игрового поля в макете для экрана 1440 px. */
+  columns: z.number().int().positive(),
+})
+
+export const roundStatsSchema = z.object({
+  durationMs: z.number().int().nonnegative(),
+  moves: z.number().int().nonnegative(),
+  mistakes: z.number().int().nonnegative(),
+})
+
+export const rewardsSchema = z.object({
+  xp: z.number().int().nonnegative(),
+  gems: z.number().int().nonnegative(),
+  hearts: z.number().int().nonnegative(),
+})
+
+export const roundResultSchema = z.object({
+  roundId: z.string(),
+  stats: roundStatsSchema,
+  rewards: rewardsSchema,
+})
+
+export type Language = z.infer<typeof languageSchema>
+export type Player = z.infer<typeof playerSchema>
+export type AuthSession = z.infer<typeof authSessionSchema>
+export type MapNode = z.infer<typeof mapNodeSchema>
+export type MapNodeStatus = z.infer<typeof mapNodeStatusSchema>
+export type RegionMap = z.infer<typeof regionMapSchema>
+export type ActivityKind = z.infer<typeof activityKindSchema>
+export type Activity = z.infer<typeof activitySchema>
+export type GameLocation = z.infer<typeof locationSchema>
+export type Word = z.infer<typeof wordSchema>
+export type WordPair = z.infer<typeof wordPairSchema>
+export type MatchingPairsRound = z.infer<typeof matchingPairsRoundSchema>
+export type RoundStats = z.infer<typeof roundStatsSchema>
+export type Rewards = z.infer<typeof rewardsSchema>
+export type RoundResult = z.infer<typeof roundResultSchema>
