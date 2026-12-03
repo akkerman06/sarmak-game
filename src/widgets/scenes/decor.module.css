@@ -206,3 +206,138 @@
       scale(var(--scale, 1));
   }
 }
+
+/* Лист: тот же полёт, что у лепестка, но зелёно-золотой. */
+.leaf {
+  width: 16px;
+  height: 9px;
+  border-radius: 90% 10% 90% 10%;
+  background: linear-gradient(120deg, #cfe36a, #6f9a2a);
+  box-shadow: none;
+}
+
+/* Птица вдалеке: два крыла-дуги, машет и пересекает кадр слева направо. */
+.bird {
+  position: absolute;
+  left: -80px;
+  width: 30px;
+  height: 10px;
+  pointer-events: none;
+  animation: bird-cross var(--period, 40s) var(--delay, 0s) linear infinite;
+}
+
+.bird::before,
+.bird::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 9px;
+  border-top: 2.5px solid rgb(28 30 44 / 78%);
+  border-radius: 50% 50% 0 0;
+}
+
+.bird::before {
+  left: 0;
+  transform-origin: 100% 60%;
+  animation: wing-left 460ms ease-in-out infinite alternate;
+}
+
+.bird::after {
+  left: 15px;
+  transform-origin: 0 60%;
+  animation: wing-right 460ms ease-in-out infinite alternate;
+}
+
+@keyframes bird-cross {
+  0% {
+    transform: translate3d(0, 0, 0) scale(var(--scale, 1));
+  }
+
+  25% {
+    transform: translate3d(400px, -26px, 0) scale(var(--scale, 1));
+  }
+
+  50% {
+    transform: translate3d(800px, 10px, 0) scale(var(--scale, 1));
+  }
+
+  75% {
+    transform: translate3d(1200px, -18px, 0) scale(var(--scale, 1));
+  }
+
+  100% {
+    transform: translate3d(1640px, 6px, 0) scale(var(--scale, 1));
+  }
+}
+
+@keyframes wing-left {
+  from {
+    transform: rotate(24deg);
+  }
+
+  to {
+    transform: rotate(-26deg);
+  }
+}
+
+@keyframes wing-right {
+  from {
+    transform: rotate(-24deg);
+  }
+
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+/* Бабочка кружит вокруг своей точки и часто машет крыльями. */
+.butterfly {
+  position: absolute;
+  width: 34px;
+  height: 38px;
+  background: url('@/shared/assets/games/sarmak-awakening/butterfly@2x.webp') center / contain
+    no-repeat;
+  pointer-events: none;
+  animation:
+    flutter 170ms ease-in-out infinite alternate,
+    wander var(--period, 20s) var(--delay, 0s) ease-in-out infinite;
+}
+
+@keyframes flutter {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0.35 1;
+  }
+}
+
+@keyframes wander {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -8deg;
+  }
+
+  20% {
+    translate: 90px -70px;
+    rotate: 14deg;
+  }
+
+  40% {
+    translate: 190px -20px;
+    rotate: 28deg;
+  }
+
+  60% {
+    translate: 120px 60px;
+    rotate: -160deg;
+  }
+
+  80% {
+    translate: 30px 40px;
+    rotate: -190deg;
+  }
+}

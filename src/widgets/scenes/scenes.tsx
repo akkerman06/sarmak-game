@@ -24,6 +24,7 @@ import mapFallback from '@/shared/assets/screens/map/background@1x.webp'
 import mapAvif2x from '@/shared/assets/screens/map/background@2x.avif'
 import mapBlur from '@/shared/assets/screens/map/background@blur.webp'
 import styles from './decor.module.css'
+import { Bird, Butterfly } from './livingDecor'
 import type { SceneConfig } from './types'
 
 /** Положение, размер и ритм элемента декора в координатах кадра. */
@@ -50,6 +51,21 @@ export const loginScene: SceneConfig = {
     width: 1440,
   },
   depth: 10,
+  effects: {
+    // Река течёт к зрителю и блестит под луной.
+    zones: [
+      {
+        rect: [120, 540, 760, 484],
+        kind: 'flow',
+        key: 'blue',
+        threshold: 0.08,
+        direction: [-36, 80],
+        period: 5,
+        feather: 60,
+        amount: 0.3,
+      },
+    ],
+  },
   particles: [
     {
       kind: 'star',
@@ -104,6 +120,22 @@ export const sunsetScene: SceneConfig = {
     width: 1440,
   },
   depth: 8,
+  effects: {
+    wind: { strength: 3.5, threshold: 0.03, from: 560, to: 1000 },
+    // Закатные облака медленно плывут над хребтом.
+    zones: [
+      {
+        rect: [0, 0, 1440, 480],
+        kind: 'flow',
+        key: 'light',
+        threshold: 0.3,
+        direction: [56, 0],
+        period: 30,
+        feather: 70,
+        amount: 0,
+      },
+    ],
+  },
   particles: [
     {
       kind: 'firefly',
@@ -146,6 +178,23 @@ export const locationScene: SceneConfig = {
     width: 1440,
   },
   depth: 8,
+  effects: {
+    wind: { strength: 5 },
+    // Водопад падает, лучи пробиваются сквозь кроны.
+    zones: [
+      {
+        rect: [450, 180, 230, 500],
+        kind: 'flow',
+        key: 'bright',
+        threshold: 0.5,
+        direction: [22, 150],
+        period: 1.5,
+        feather: 30,
+        amount: 0.45,
+      },
+    ],
+    rays: { x: 250, y: -160, strength: 0.2, density: 10 },
+  },
   particles: [
     {
       kind: 'mote',
@@ -198,6 +247,24 @@ export const locationScene: SceneConfig = {
           className={styles.mist}
           style={place(500, 580, 220, 130, { '--delay': '4s', '--period': '7s' })}
         />
+        <Butterfly x={300} y={640} period={19} />
+        <Butterfly x={1040} y={420} period={24} delay={-9} />
+        <Bird y={150} period={34} delay={-6} scale={0.8} />
+        {LEAVES.map(([x, period, delay, sway, scale]) => (
+          <div
+            key={x}
+            className={`${styles.petal} ${styles.leaf}`}
+            style={
+              {
+                left: x,
+                '--period': `${period}s`,
+                '--delay': `${delay}s`,
+                '--sway': `${sway}px`,
+                '--scale': scale,
+              } as CSSProperties
+            }
+          />
+        ))}
       </>
     )
   },
@@ -248,6 +315,15 @@ export const mapScene: SceneConfig = {
   },
 }
 
+/** Листья, которые ветер срывает с крон: положение, период, задержка, размах, размер. */
+const LEAVES = [
+  [180, 16, -2, 150, 1],
+  [520, 21, -9, -110, 0.8],
+  [860, 18, -14, 130, 1.1],
+  [1180, 23, -5, -160, 0.9],
+  [1350, 19, -11, -90, 1.2],
+] as const
+
 /** Лепестки над улицей: положение по горизонтали, период, задержка, размах, размер. */
 const PETALS = [
   [90, 17, -3, 130, 1],
@@ -271,6 +347,31 @@ export const dictionaryScene: SceneConfig = {
     width: 1440,
   },
   depth: 9,
+  effects: {
+    wind: { strength: 3.5, threshold: 0.08 },
+    zones: [
+      // Облака над крышами.
+      {
+        rect: [60, 0, 1100, 360],
+        kind: 'flow',
+        key: 'sky',
+        threshold: 0.6,
+        direction: [44, 0],
+        period: 30,
+        feather: 60,
+        amount: 0,
+      },
+      // Отражения на мокрой мостовой дрожат.
+      {
+        rect: [40, 630, 1080, 250],
+        kind: 'ripple',
+        key: 'light',
+        threshold: 0.42,
+        feather: 50,
+        amount: 1.6,
+      },
+    ],
+  },
   particles: [
     {
       kind: 'mote',
@@ -338,6 +439,8 @@ export const dictionaryScene: SceneConfig = {
             }
           />
         ))}
+        <Bird y={110} period={44} delay={-8} scale={0.7} />
+        <Bird y={160} period={57} delay={-30} scale={0.55} />
       </>
     )
   },
@@ -353,6 +456,22 @@ export const awakeningScene: SceneConfig = {
     width: 1440,
   },
   depth: 10,
+  effects: {
+    wind: { strength: 4, from: 470, to: 960 },
+    zones: [
+      {
+        rect: [0, 0, 1440, 440],
+        kind: 'flow',
+        key: 'sky',
+        threshold: 0.55,
+        direction: [60, 0],
+        period: 28,
+        feather: 60,
+        amount: 0,
+      },
+    ],
+    rays: { x: -120, y: -120, strength: 0.1, density: 8 },
+  },
   particles: [
     {
       kind: 'mote',
@@ -403,6 +522,11 @@ export const awakeningScene: SceneConfig = {
           className={styles.cloud}
           style={place(-300, 420, 760, 340, { '--period': '95s', '--delay': '-40s' })}
         />
+        <Bird y={120} period={38} delay={-4} />
+        <Bird y={170} period={46} delay={-21} scale={0.7} />
+        <Bird y={90} period={52} delay={-33} scale={0.55} />
+        <Butterfly x={240} y={860} period={21} />
+        <Butterfly x={1180} y={900} period={26} delay={-11} />
       </>
     )
   },

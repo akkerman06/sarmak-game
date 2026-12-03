@@ -29,8 +29,24 @@
   animation: drift 46s ease-in-out infinite alternate;
 }
 
-.scene[data-still] .image {
+.scene[data-still] .image,
+.scene[data-still] .living {
   animation: none;
+}
+
+/* Холст живой иллюстрации лежит точно поверх картинки и проявляется с первым кадром. */
+.living {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: drift 46s ease-in-out infinite alternate;
+  transition: opacity 900ms ease-out;
+}
+
+.living[data-live] {
+  opacity: 1;
 }
 
 /* Медленное «дыхание» кадра, как у камеры на штативе в ветреный день. */

@@ -27,7 +27,7 @@ export function GameLayout({ title, scene, onBack, children }: GameLayoutProps) 
 
   return (
     <main className={styles.layout}>
-      <SceneBackground image={scene.background} depth={scene.depth}>
+      <SceneBackground image={scene.background} effects={scene.effects} depth={scene.depth}>
         {Decor ? <Decor /> : null}
       </SceneBackground>
       <AmbientProvider layers={scene.particles}>

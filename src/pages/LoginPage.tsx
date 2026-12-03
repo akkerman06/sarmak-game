@@ -29,7 +29,11 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <SceneBackground image={loginScene.background} depth={loginScene.depth}>
+      <SceneBackground
+        image={loginScene.background}
+        effects={loginScene.effects}
+        depth={loginScene.depth}
+      >
         {Decor ? <Decor /> : null}
       </SceneBackground>
 
