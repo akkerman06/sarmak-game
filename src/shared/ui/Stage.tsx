@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { DESKTOP_STAGE } from '@/shared/config/design'
+import { DESKTOP_STAGE, DESKTOP_STAGE_MAX_SCALE } from '@/shared/config/design'
 import styles from './Stage.module.css'
 
 interface StageProps {
@@ -26,7 +26,11 @@ export function Stage({ children, size = DESKTOP_STAGE }: StageProps) {
     if (!viewport) return
 
     const update = () => {
-      const scale = Math.min(viewport.clientWidth / size.width, viewport.clientHeight / size.height)
+      const scale = Math.min(
+        viewport.clientWidth / size.width,
+        viewport.clientHeight / size.height,
+        DESKTOP_STAGE_MAX_SCALE,
+      )
       viewport.style.setProperty('--stage-scale', String(scale))
     }
 

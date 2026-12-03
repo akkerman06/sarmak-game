@@ -60,7 +60,8 @@ describe('сквозной сценарий демо', () => {
     await user.click(await screen.findByRole('button', { name: 'Малгобек, открыто' }))
     expect(screen.getByRole('button', { name: 'Сагопши, закрыто' })).toBeDisabled()
 
-    await user.click(await screen.findByRole('button', { name: /Совпадающие пары/ }))
+    const games = await screen.findAllByRole('button', { name: /Совпадающие пары/ })
+    await user.click(games[0]!)
 
     const board = await screen.findByRole('group', { name: 'Игровое поле' })
     for (let found = 0; found < demoWordPairs.length; found += 1) {

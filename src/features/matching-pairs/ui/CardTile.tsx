@@ -1,6 +1,6 @@
 import { memo } from 'react'
-import cardClosed from '@/shared/assets/games/matching-pairs/card-closed.png'
-import cardOpen from '@/shared/assets/games/matching-pairs/card-open.png'
+import cardClosed from '@/shared/assets/games/matching-pairs/card-closed@2x.webp'
+import cardOpen from '@/shared/assets/games/matching-pairs/card-open@2x.webp'
 import type { Card, CardView } from '../model/engine'
 import styles from './CardTile.module.css'
 

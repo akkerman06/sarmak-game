@@ -1,11 +1,19 @@
 /**
  * Демо-данные для режима без backend.
  *
- * Имена, числа и состав экранов взяты из макетов Figma.
- * Координаты точек карты и словарные пары предварительные:
- * координаты уточняются по макету, а слова должен проверить носитель языка.
+ * Имена, числа, состав экранов и координаты взяты из макетов Figma
+ * (кадр 1440×1024). Словарные пары предварительные, их должен проверить
+ * носитель языка.
  */
-import type { GameLocation, Player, RegionMap, WordPair } from '../schemas'
+import type { Activity, GameLocation, MapNode, Player, RegionMap, WordPair } from '../schemas'
+
+const STAGE = { width: 1440, height: 1024 }
+
+/** Переводит координаты кадра в доли сцены, в которых их отдаёт API. */
+const at = (x: number, y: number) => ({
+  x: Number((x / STAGE.width).toFixed(4)),
+  y: Number((y / STAGE.height).toFixed(4)),
+})
 
 export const demoPlayer: Player = {
   id: 'player-demo',
@@ -20,31 +28,28 @@ export const demoPlayer: Player = {
   streakDays: 58,
 }
 
+const lockedNode = (id: string, title: string, x: number, y: number): MapNode => ({
+  id,
+  title,
+  status: 'locked',
+  position: at(x, y),
+})
+
 export const demoRegionMap: RegionMap = {
   regionId: 'ingushetia',
   progressPercent: 1.6,
   nodes: [
-    { id: 'malgobek', title: 'Малгобек', status: 'available', position: { x: 0.197, y: 0.177 } },
-    { id: 'sagopshi', title: 'Сагопши', status: 'locked', position: { x: 0.223, y: 0.32 } },
-    { id: 'psedakh', title: 'Пседах', status: 'locked', position: { x: 0.197, y: 0.445 } },
-    {
-      id: 'zyazikov-yurt',
-      title: 'Зязиков-Юрт',
-      status: 'locked',
-      position: { x: 0.428, y: 0.41 },
-    },
-    { id: 'achaluki', title: 'Ачалуки', status: 'locked', position: { x: 0.465, y: 0.536 } },
-    { id: 'plievo', title: 'Плиево', status: 'locked', position: { x: 0.625, y: 0.66 } },
-    { id: 'barsuki', title: 'Барсуки', status: 'locked', position: { x: 0.5, y: 0.727 } },
-    { id: 'gazi-yurt', title: 'Гази-Юрт', status: 'locked', position: { x: 0.61, y: 0.86 } },
-    { id: 'yandare', title: 'Яндаре', status: 'locked', position: { x: 0.753, y: 0.818 } },
-    {
-      id: 'nesterovskaya',
-      title: 'Нестеровская',
-      status: 'locked',
-      position: { x: 0.947, y: 0.814 },
-    },
-    { id: 'ekazhevo', title: 'Экажево', status: 'locked', position: { x: 0.477, y: 0.923 } },
+    { id: 'malgobek', title: 'Малгобек', status: 'available', position: at(281, 175) },
+    lockedNode('sagopshi', 'Сагопши', 330, 328),
+    lockedNode('psedakh', 'Пседах', 285, 455),
+    lockedNode('zyazikov-yurt', 'Зязиков-Юрт', 616, 417),
+    lockedNode('achaluki', 'Ачалуки', 670, 549),
+    lockedNode('plievo', 'Плиево', 900, 671),
+    lockedNode('barsuki', 'Барсуки', 721, 740),
+    lockedNode('gazi-yurt', 'Гази-Юрт', 878, 871),
+    lockedNode('yandare', 'Яндаре', 1084, 837),
+    lockedNode('nesterovskaya', 'Нестеровская', 1361, 829),
+    lockedNode('ekazhevo', 'Экажево', 685, 944),
   ],
   route: [
     ['malgobek', 'sagopshi'],
@@ -60,44 +65,30 @@ export const demoRegionMap: RegionMap = {
   ],
 }
 
+const activity = (
+  id: string,
+  kind: Activity['kind'],
+  title: string,
+  x: number,
+  y: number,
+  status: Activity['status'] = 'locked',
+): Activity => ({ id: `malgobek-${id}`, kind, title, status, position: at(x, y) })
+
 export const demoLocations: Record<string, GameLocation> = {
   malgobek: {
     id: 'malgobek',
     title: 'Малгобек',
     activities: [
-      {
-        id: 'malgobek-awakening',
-        kind: 'sarmak-awakening',
-        title: 'Игра «Пробуждение сьармака»',
-        status: 'locked',
-      },
-      {
-        id: 'malgobek-flight',
-        kind: 'sarmak-flight',
-        title: 'Игра «Полёт на сьармаке»',
-        status: 'locked',
-      },
-      {
-        id: 'malgobek-pairs',
-        kind: 'matching-pairs',
-        title: 'Игра «Совпадающие пары»',
-        status: 'available',
-      },
-      { id: 'malgobek-legend', kind: 'legend', title: 'Легенда', status: 'locked' },
-      {
-        id: 'malgobek-maze',
-        kind: 'maze-chase',
-        title: 'Игра «Погоня в лабиринте»',
-        status: 'locked',
-      },
-      {
-        id: 'malgobek-shards',
-        kind: 'reality-shards',
-        title: 'Игра «Осколки реальности»',
-        status: 'locked',
-      },
-      { id: 'malgobek-match-up', kind: 'match-up', title: 'Игра «Сопоставить»', status: 'locked' },
-      { id: 'malgobek-quiz', kind: 'final-quiz', title: 'Финальная викторина', status: 'locked' },
+      activity('awakening', 'sarmak-awakening', 'Игра «Пробуждение саьрмака»', 368, 288),
+      activity('flight', 'sarmak-flight', 'Игра «Полёт на саьрмаке»', 230, 465),
+      activity('pairs', 'matching-pairs', 'Игра «Совпадающие пары»', 271, 673, 'available'),
+      activity('legend', 'legend', 'Легенда о Боткъий Ширткъа', 447, 812),
+      activity('awakening-2', 'sarmak-awakening', 'Игра «Пробуждение саьрмака»', 652, 900),
+      activity('maze', 'maze-chase', 'Игра «Погоня в лабиринте»', 860, 900),
+      activity('pairs-2', 'matching-pairs', 'Игра «Совпадающие пары»', 1045, 817, 'available'),
+      activity('shards', 'reality-shards', 'Игра «Осколки реальности»', 1214, 669),
+      activity('match-up', 'match-up', 'Игра «Сопоставить»', 1244, 470),
+      activity('quiz', 'final-quiz', 'Финальная викторина', 1121, 291),
     ],
   },
 }

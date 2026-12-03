@@ -3,17 +3,33 @@
 
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   background: var(--color-surface-base);
 }
 
+/*
+ * Поля вокруг кадра в больших окнах закрывает фон текущего экрана
+ * (см. useStageBackdrop). Он размыт и затемнён, чтобы не спорить с кадром.
+ */
+.viewport::before {
+  content: '';
+  position: absolute;
+  inset: -48px;
+  background: var(--stage-backdrop, none) center / cover no-repeat;
+  filter: blur(32px) brightness(0.45);
+}
+
+/*
+ * Кадр стоит по центру окна. Центровка сделана через translate, а не через
+ * grid или flex: кадр фиксированного размера шире маленького окна, и сетка
+ * прижала бы его к левому краю до масштабирования.
+ */
 .stage {
-  position: relative;
-  flex: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   overflow: hidden;
-  transform: scale(var(--stage-scale));
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
   transform-origin: center;
   background: var(--color-surface-base);
 }

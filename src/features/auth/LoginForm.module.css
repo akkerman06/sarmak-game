@@ -1,63 +1,263 @@
+/*
+ * Координаты из макета «Вход · Форма», пересчитаны от левого верхнего
+ * угла слоя панели (483,235 в кадре 1440×1024).
+ */
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 420px;
-  padding: 32px;
-  border: 2px solid transparent;
+  position: absolute;
+  top: 235px;
+  left: 483px;
+  width: 473px;
+  height: 640px;
+}
+
+.form > * {
+  position: absolute;
+}
+
+/* Резная рамка Desktop/Panel в исходном размере 496×507, подложка входит в растр. */
+.panel {
+  top: 0;
+  left: 0;
+  width: 496px;
+  height: 507px;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Размытие фона под панелью: по UI Kit оно делается в CSS, ровно по подложке 460×483. */
+.blur {
+  top: 5px;
+  left: 6px;
+  width: 460px;
+  height: 483px;
   border-radius: var(--radius-md);
-  background:
-    linear-gradient(var(--color-surface-panel), var(--color-surface-panel)) padding-box,
-    var(--gradient-gold-frame) border-box;
   backdrop-filter: blur(var(--effect-panel-blur));
 }
 
 .title {
+  top: 31px;
+  left: 0;
+  width: 100%;
   font-family: var(--font-serif);
-  font-size: 34px;
-  font-weight: 500;
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  line-height: 55px;
   text-align: center;
   color: var(--color-text-level);
 }
 
 .subtitle {
-  margin-bottom: 8px;
+  top: 92px;
+  left: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  line-height: 47px;
   text-align: center;
   color: var(--color-text-secondary);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.label {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-}
-
-.input {
-  height: var(--size-control-height);
-  padding: 0 16px;
-  border: 1px solid var(--color-border-input);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-pill);
 }
 
 .error {
-  min-height: 22px;
+  top: 138px;
+  left: 39px;
+  width: 395px;
+  font-family: var(--font-number);
   font-size: 14px;
-  color: var(--color-state-error);
+  line-height: 24px;
+  text-align: center;
+  color: #e06a6a;
+}
+
+/* Desktop/Input: в UI Kit без растра, только фон, обводка и радиус. */
+.field {
+  left: 39px;
+  width: 395px;
+  height: var(--size-control-height);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-pill);
+  transition: border-color var(--duration-fast) var(--easing);
+}
+
+.field:focus-within {
+  border-color: var(--color-border-selected);
+}
+
+.email {
+  top: 167px;
+}
+
+.password {
+  top: 224px;
+}
+
+.fieldIcon {
+  position: absolute;
+  top: 11px;
+  left: 23px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  padding: 0 56px 0 82px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* Автозаполнение браузера не должно перекрашивать тёмное поле. */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text-primary);
+  box-shadow: 0 0 0 100px var(--color-surface-pill) inset;
+  caret-color: var(--color-text-primary);
+}
+
+.eye {
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.eye img {
+  width: 24px;
+  height: 24px;
+}
+
+.eye[aria-pressed='true'] {
+  filter: brightness(1.5);
+}
+
+.forgot {
+  top: 272px;
+  left: 148px;
+  width: 177px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  color: var(--color-text-level);
+  cursor: pointer;
 }
 
 .submit {
+  top: 323px;
+  left: 37px;
+  width: 398px;
+}
+
+.or {
+  top: 370px;
+  left: 0;
   width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  line-height: 47px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.or::before,
+.or::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  width: 156px;
+  height: 1px;
+  background: var(--color-border-input);
+}
+
+.or::before {
+  left: 53px;
+}
+
+.or::after {
+  left: 268px;
+}
+
+.social {
+  top: 419px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 190px;
+  height: var(--size-control-height);
+  padding: 0 12px 0 17px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-pill);
+  font-family: var(--font-body);
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.yandex {
+  left: 39px;
+}
+
+.vk {
+  left: 244px;
+  gap: 8px;
+  padding-left: 14px;
+}
+
+.noAccount {
+  top: 495px;
+  left: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: 47px;
+  text-align: center;
+  color: var(--color-text-primary);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+
+/* Слой кнопки 238×47 в точке 601,781; растр шире на 4 px тени с каждой стороны. */
+.create {
+  top: 542px;
+  left: 114px;
+  width: 246px;
+  font-size: var(--font-size-md);
 }
 
 .hint {
+  top: 606px;
+  left: -40px;
+  width: 553px;
   font-family: var(--font-number);
   font-size: 13px;
   text-align: center;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+  text-shadow: 0 1px 4px #000;
+}
+
+.forgot:hover,
+.social:hover {
+  filter: brightness(1.2);
 }

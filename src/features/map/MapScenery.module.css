@@ -1,0 +1,52 @@
+/* Координаты слоёв из макета «Карта · Основная». */
+.rightPanels {
+  position: absolute;
+  top: 123px;
+  left: 1060px;
+  width: 358px;
+  height: 665px;
+  user-select: none;
+}
+
+.online {
+  position: absolute;
+  top: 481px;
+  left: 1141px;
+  width: 281px;
+  height: 98px;
+  user-select: none;
+}
+
+.dialog {
+  position: absolute;
+  top: 764px;
+  left: 0;
+  width: 256px;
+  height: 179px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dialog img {
+  width: 100%;
+  height: 100%;
+}
+
+.footer {
+  position: absolute;
+  top: 928px;
+  left: 24px;
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  line-height: 19px;
+  color: var(--color-text-primary);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 90%);
+}
+
+.support {
+  font-size: var(--font-size-md);
+  line-height: 24px;
+}

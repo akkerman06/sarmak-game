@@ -3,12 +3,13 @@
   height: var(--hud-pill-height);
   /*
    * 3-slice из UI Kit: слева и справа по 22 px, середина тянется.
+   * Растр в масштабе @2x, поэтому срез 44 px при ширине рамки 22 px.
    * У растра обрезано пустое поле справа (15 px), поэтому видимая ширина
    * пилюли на 15 px меньше, чем у слоя в макете.
    */
   border-style: solid;
   border-width: 0 22px;
-  border-image: url('@/shared/assets/ui/frame/desktop-pill.png') 0 22 fill / 0 22px stretch;
+  border-image: url('@/shared/assets/ui/frame/desktop-pill@2x.png') 0 44 fill / 0 22px stretch;
 }
 
 .icon {

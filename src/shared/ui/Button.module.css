@@ -1,6 +1,6 @@
 /*
- * Кнопки Desktop/Button. Рамки пока собраны на CSS: растровые заготовки
- * ui/frame/desktop-btn-primary и desktop-btn-secondary ещё не выгружены из Figma.
+ * Кнопки Desktop/Button из UI Kit. Рамки растровые, нарезка 3-slice:
+ * по 18 px слева и справа не тянутся, середина растягивается по ширине.
  */
 .button {
   position: relative;
@@ -8,16 +8,16 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  height: 54px;
-  padding: 0 32px;
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  height: var(--size-control-height);
+  padding: 0 14px;
+  border-style: solid;
+  border-color: transparent;
+  background: none;
   font-family: var(--font-label);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   line-height: 1;
-  color: var(--color-text-level);
+  white-space: nowrap;
+  color: var(--color-text-primary);
   cursor: pointer;
   transition:
     filter var(--duration-fast) var(--easing),
@@ -37,19 +37,36 @@
   filter: saturate(0.4) brightness(0.8);
 }
 
+/* Desktop/Button/Primary: зелёная заливка и золотая обводка, растр 398×47,5. */
 .primary {
-  background-image: var(--gradient-button-green), var(--gradient-gold-frame);
+  border-width: 0 18px;
+  border-image: url('@/shared/assets/ui/frame/desktop-btn-primary@2x.png') 0 36 fill / 0 18px
+    stretch;
 }
 
-.danger {
-  background-image: var(--gradient-button-red), var(--gradient-gold-frame);
+/* Desktop/Button/Secondary: та же рамка, в растре по 4 px тени с каждой стороны. */
+.secondary {
+  height: 55px;
+  border-width: 0 22px;
+  border-image: url('@/shared/assets/ui/frame/desktop-btn-secondary@2x.png') 0 44 fill / 0 22px
+    stretch;
 }
 
+/* Тёмная плашка с тонкой золотой обводкой, в UI Kit без растра. */
 .ghost {
-  height: 51px;
-  background-image:
-    linear-gradient(var(--color-surface-pill), var(--color-surface-pill)),
-    var(--gradient-gold-frame);
-  border-width: 1px;
+  border: 1px solid rgb(217 181 106 / 55%);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-pill);
+}
+
+.large {
+  height: 54px;
+  font-family: var(--font-button-large);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-button);
+}
+
+.ghost.large {
+  font-family: var(--font-body);
   color: var(--color-text-primary);
 }

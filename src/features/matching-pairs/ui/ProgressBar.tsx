@@ -19,7 +19,7 @@ export function ProgressBar({ value, max, label }: ProgressBarProps) {
       aria-valuemax={max}
       aria-valuenow={value}
     >
-      <div className={styles.fill} style={{ width: `${percent}%` }} />
+      <div className={styles.fill} style={{ width: `calc(1168px * ${percent / 100})` }} />
     </div>
   )
 }

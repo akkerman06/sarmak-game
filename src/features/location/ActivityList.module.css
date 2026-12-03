@@ -1,58 +1,65 @@
+/*
+ * Слой занятия в макете: 226×183, круглый значок 130 px сверху
+ * и плашка с подписью, которая заходит на нижний край значка.
+ */
 .list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.node {
+  position: absolute;
+  width: 226px;
+  /* Точка из данных задаёт центр значка: 65 px от верха слоя. */
+  transform: translate(-50%, -65px);
 }
 
 .item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
   width: 100%;
-  padding: 16px;
+  padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
 }
 
 .item:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+  cursor: default;
 }
 
 .icon {
-  width: 112px;
-  height: 112px;
-  border: 3px solid var(--color-text-level);
-  border-radius: 999px;
-  background: radial-gradient(circle at 50% 35%, #2b2f38, #0c0e12);
+  width: 132px;
+  height: auto;
   transition:
     transform var(--duration-fast) var(--easing),
-    box-shadow var(--duration-fast) var(--easing);
+    filter var(--duration-fast) var(--easing);
 }
 
 .item[data-status='available'] .icon {
-  box-shadow: 0 0 28px rgb(246 221 143 / 65%);
+  filter: drop-shadow(0 0 14px rgb(246 221 143 / 75%));
 }
 
 .item:hover:not(:disabled) .icon {
   transform: scale(1.06);
+  filter: drop-shadow(0 0 22px rgb(246 221 143 / 95%));
 }
 
 .title {
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-panel);
-  font-family: var(--font-serif);
-  font-size: 20px;
+  position: relative;
+  max-width: 100%;
+  margin-top: -14px;
+  padding: 4px 14px 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-overlay-strong);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: 1.15;
   text-align: center;
-}
-
-.badge {
-  font-size: 13px;
-  color: var(--color-text-secondary);
+  text-wrap: balance;
+  color: var(--color-text-primary);
 }

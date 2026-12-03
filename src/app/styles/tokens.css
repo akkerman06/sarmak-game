@@ -25,16 +25,14 @@
   --color-text-level: #f3e1a1;
   --color-text-on-light: #080f16;
   --color-text-success: #63a44d;
+  /* Золотой текст крупных кнопок, снят с растра кнопки из макета. */
+  --color-text-button: #c9a24e;
 
   /*
-   * Градиенты. В UI Kit они заданы paint-стилями (Gold/Frame Stroke,
-   * Button/Green Fill и другие). Точные стопы ещё не сняты с макета,
-   * значения ниже подобраны по отрисовке и подлежат замене.
+   * Золотой градиент для заполнения шкал. В UI Kit это paint-стиль Gold/Bright,
+   * точные стопы с макета не сняты, значение подобрано по отрисовке.
    */
-  --gradient-gold-frame: linear-gradient(180deg, #d9b56a 0%, #8a6a2f 50%, #d9b56a 100%);
   --gradient-gold-bright: linear-gradient(90deg, #a87b2a 0%, #f6dd8f 50%, #c99a3c 100%);
-  --gradient-button-green: linear-gradient(180deg, #4a6a25 0%, #2f4717 100%);
-  --gradient-button-red: linear-gradient(180deg, #8a2a2a 0%, #5c1717 100%);
 
   /* Радиусы */
   --radius-none: 0;
@@ -68,6 +66,7 @@
   --font-body: 'Forum', 'EB Garamond', serif;
   --font-label: 'Forum', 'EB Garamond', serif;
   --font-number: 'Inter', system-ui, sans-serif;
+  --font-button-large: 'Noto Sans', 'Inter', sans-serif;
 
   /* Эффекты */
   --effect-panel-blur: 6px;

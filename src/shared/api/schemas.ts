@@ -27,14 +27,20 @@ export const authSessionSchema = z.object({
   player: playerSchema,
 })
 
+/** Точка на сцене в долях от её размера: 0..1 по каждой оси. */
+export const stagePointSchema = z.object({
+  x: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+})
+
 export const mapNodeStatusSchema = z.enum(['locked', 'available', 'completed'])
 
 export const mapNodeSchema = z.object({
   id: z.string(),
   title: z.string(),
   status: mapNodeStatusSchema,
-  /** Положение на карте в долях от её размера: 0..1 по каждой оси. */
-  position: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }),
+  /** Центр точки на экране карты. */
+  position: stagePointSchema,
 })
 
 export const regionMapSchema = z.object({
@@ -61,6 +67,8 @@ export const activitySchema = z.object({
   kind: activityKindSchema,
   title: z.string(),
   status: z.enum(['locked', 'available', 'completed']),
+  /** Центр значка занятия на экране локации. */
+  position: stagePointSchema,
 })
 
 export const locationSchema = z.object({
@@ -106,6 +114,7 @@ export const roundResultSchema = z.object({
   rewards: rewardsSchema,
 })
 
+export type StagePoint = z.infer<typeof stagePointSchema>
 export type Language = z.infer<typeof languageSchema>
 export type Player = z.infer<typeof playerSchema>
 export type AuthSession = z.infer<typeof authSessionSchema>

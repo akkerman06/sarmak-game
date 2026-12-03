@@ -1,8 +1,6 @@
 /*
  * Координаты из макета «Совпадающие пары · Шаг 7 и 8», пересчитаны
  * от левого верхнего угла подложки панели (364,270 в кадре, 814×549).
- * Рамка панели пока собрана на CSS: заготовка ui/frame/desktop-panel
- * с резными углами ещё не выгружена из Figma.
  */
 .panel {
   position: absolute;
@@ -11,13 +9,28 @@
   z-index: 1;
   width: 814px;
   height: 549px;
-  border: 2px solid transparent;
+  isolation: isolate;
   border-radius: var(--radius-md);
-  background:
-    linear-gradient(var(--color-surface-panel), var(--color-surface-panel)) padding-box,
-    var(--gradient-gold-frame) border-box;
   backdrop-filter: blur(var(--effect-panel-blur));
   animation: appear var(--duration-base) var(--easing);
+}
+
+/*
+ * Резная рамка Desktop/Panel: 9-slice, вставки по 46 px (92 px в растре @2x).
+ * Подложка 85% входит в растр. Вокруг подложки в растре есть поля под резные
+ * углы: 6 px слева, 5 сверху, 30 справа, 19 снизу, на них рамка шире панели.
+ */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  z-index: -1;
+  width: 850px;
+  height: 573px;
+  border: 46px solid transparent;
+  border-image: url('@/shared/assets/ui/frame/desktop-panel@2x.png') 92 fill / 46px stretch;
+  pointer-events: none;
 }
 
 @keyframes appear {
@@ -68,6 +81,7 @@
   background: var(--color-surface-pill);
   font-family: var(--font-body);
   font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
 }
 
 .hourglass {
@@ -183,9 +197,28 @@
 }
 
 .actions {
-  top: 453px;
-  left: 31px;
+  top: 455px;
+  left: 33px;
   display: grid;
   grid-template-columns: 375px 375px;
   gap: 11px;
+}
+
+.restart {
+  height: 54.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: filter var(--duration-fast) var(--easing);
+}
+
+.restart img {
+  display: block;
+  width: 375.5px;
+  height: 54.5px;
+}
+
+.restart:hover {
+  filter: brightness(1.15);
 }

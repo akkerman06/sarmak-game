@@ -1,4 +1,5 @@
 import type { Activity } from '@/shared/api'
+import { activityIcons } from './activityIcons'
 import styles from './ActivityList.module.css'
 
 interface ActivityListProps {
@@ -6,12 +7,19 @@ interface ActivityListProps {
   onOpen: (activity: Activity) => void
 }
 
-/** Занятия локации: игры, легенда, викторина. */
+/**
+ * Занятия локации: игры, легенда, викторина. Каждое стоит в своей точке
+ * сцены, координаты приходят с backend вместе со списком.
+ */
 export function ActivityList({ activities, onOpen }: ActivityListProps) {
   return (
     <ul className={styles.list}>
       {activities.map((activity) => (
-        <li key={activity.id}>
+        <li
+          key={activity.id}
+          className={styles.node}
+          style={{ left: `${activity.position.x * 100}%`, top: `${activity.position.y * 100}%` }}
+        >
           <button
             type="button"
             className={styles.item}
@@ -19,9 +27,8 @@ export function ActivityList({ activities, onOpen }: ActivityListProps) {
             disabled={activity.status === 'locked'}
             onClick={() => onOpen(activity)}
           >
-            <span className={styles.icon} aria-hidden="true" />
+            <img className={styles.icon} src={activityIcons[activity.kind]} alt="" />
             <span className={styles.title}>{activity.title}</span>
-            {activity.status === 'locked' ? <span className={styles.badge}>Скоро</span> : null}
           </button>
         </li>
       ))}

@@ -1,7 +1,57 @@
+/* Координаты слоёв из макета «Вход · Форма», кадр 1440×1024. */
 .page {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 30%, #1d2a4a, var(--color-surface-base) 70%);
+  background: var(--color-surface-base);
+}
+
+.page > img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.background {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.man {
+  top: 407px;
+  left: 1017px;
+  width: 304px;
+  height: 456px;
+}
+
+/* Слой 435×436 выходит за правый край кадра, в растр попала видимая часть. */
+.woman {
+  top: 441px;
+  left: 1094px;
+  width: 346px;
+  height: 436px;
+}
+
+.sarmak {
+  top: 694px;
+  left: 1126px;
+  width: 122px;
+  height: 203px;
+}
+
+.logo {
+  top: 96px;
+  left: 668px;
+  width: 137px;
+  height: 136px;
+}
+
+/* Круговая подпись идёт по ободу логотипа, центры совпадают. */
+.logoRing {
+  top: 76px;
+  left: 648px;
+  width: 176.5px;
+  height: 176px;
 }

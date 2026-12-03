@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { PlayerHud, usePlayer } from '@/entities/player'
-import backImage from '@/shared/assets/ui/hud/button-back.png'
-import { IconButton, ScreenTitle } from '@/shared/ui'
+import backImage from '@/shared/assets/ui/hud/button-back@2x.png'
+import { IconButton, ScreenTitle, useStageBackdrop } from '@/shared/ui'
 import styles from './GameLayout.module.css'
 
 interface GameLayoutProps {
@@ -15,6 +15,7 @@ interface GameLayoutProps {
 /** Общий каркас игровых экранов: фон, шапка игрока, заголовок, «назад». */
 export function GameLayout({ title, background, onBack, children }: GameLayoutProps) {
   const player = usePlayer()
+  useStageBackdrop(background)
 
   return (
     <main className={styles.layout}>

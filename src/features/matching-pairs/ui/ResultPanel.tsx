@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import type { RoundResult, WordPair } from '@/shared/api'
-import gemIcon from '@/shared/assets/ui/icon/gem.png'
-import heartIcon from '@/shared/assets/ui/icon/heart.png'
-import hourglassIcon from '@/shared/assets/ui/icon/hourglass.png'
+import gemIcon from '@/shared/assets/ui/icon/gem@2x.png'
+import heartIcon from '@/shared/assets/ui/icon/heart@2x.png'
+import hourglassIcon from '@/shared/assets/ui/icon/hourglass@2x.png'
+import restartImage from '@/shared/assets/games/matching-pairs/button-restart@2x.png'
 import { formatDuration } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 import styles from './ResultPanel.module.css'
@@ -44,6 +45,7 @@ export function ResultPanel({
 
       <Button
         variant="ghost"
+        size="large"
         className={styles.answersToggle}
         aria-expanded={answersShown}
         onClick={() => setAnswersShown((shown) => !shown)}
@@ -73,13 +75,13 @@ export function ResultPanel({
             </li>
             <li aria-label={`Кристаллы: плюс ${rewards.gems}`}>
               <span className={styles.slot}>
-                <img src={gemIcon} alt="" />
+                <img src={gemIcon} alt="" width={39} height={39} />
               </span>
               <span aria-hidden="true">+{rewards.gems}</span>
             </li>
             <li aria-label={`Жизни: плюс ${rewards.hearts}`}>
               <span className={styles.slot}>
-                <img src={heartIcon} alt="" />
+                <img src={heartIcon} alt="" width={49} height={49} />
               </span>
               <span aria-hidden="true">+{rewards.hearts}</span>
             </li>
@@ -89,15 +91,16 @@ export function ResultPanel({
 
       {claimed ? (
         <div className={styles.actions}>
-          <Button variant="danger" onClick={onRestart}>
-            Начать заново
-          </Button>
-          <Button onClick={onNext}>
+          {/* Красная кнопка есть в макете только с этой надписью, поэтому она целиком растровая. */}
+          <button type="button" className={styles.restart} onClick={onRestart}>
+            <img src={restartImage} alt="Начать заново" />
+          </button>
+          <Button size="large" onClick={onNext}>
             Далее <span aria-hidden="true">»</span>
           </Button>
         </div>
       ) : (
-        <Button className={styles.claim} pending={claiming} onClick={onClaim}>
+        <Button size="large" className={styles.claim} pending={claiming} onClick={onClaim}>
           Забрать
         </Button>
       )}
